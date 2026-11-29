@@ -1,0 +1,20 @@
+[
+  {
+    "name": "conglin_gate",
+    "image": "D:\\Sixgod\\MyGit\\common\\ai\\sweet_res_material\\conglin\\grid_40px\\conglin_40px_1280x720.png",
+    "seed": 5203,
+    "prompt": "16-bit pixel art SINGLE multi-tile structure for a lush top-down bomberman-style jungle stage. Copy the exact art style of the reference image: vivid saturated lime-green, bright cheerful colors, thick 1px dark-green selective outline, chunky hand-placed pixels, flat cel shading with 2-3 tones, top-left light, no anti-aliasing, no blur. ONE single object only: an ancient jungle RUIN GATE, a wide stone arch built from big cracked grey stone blocks, two thick pillars, a heavy lintel, green ivy and small vines hanging over it, a little moss in the cracks, a dark shadowed hollow opening between the pillars. Front-facing 3/4 top-down view. The object sits on a flat cream background (#F7F1E3), no ground patch, no drop shadow, no text, no labels, no frame, no watermark, no characters. The image is exactly 1200x1000 px: the bottom 1200x800 area is the solid 3x2-tile footprint (3 tiles wide x 2 tiles tall, one tile = 400 px) and the arch may grow up into the extra 200 px above; the structure spans the full 1200 px width, horizontally centered, bottom aligned. Solid blocking base, no half-tile offset."
+  },
+  {
+    "name": "conglin_bridge",
+    "image": "D:\\Sixgod\\MyGit\\common\\ai\\sweet_res_material\\conglin\\grid_40px\\conglin_40px_1280x720.png",
+    "seed": 5204,
+    "prompt": "16-bit pixel art SINGLE wooden bridge prop for a lush top-down bomberman-style jungle stage. Copy the exact art style of the reference image: bright cheerful colors, thick 1px dark-green selective outline, chunky hand-placed pixels, flat cel shading with 2-3 tones, top-left light, no anti-aliasing, no blur. ONE single object only: a 3-tile-wide wooden plank bridge seen from a 3/4 top-down view, warm brown planks running horizontally, two rounded wooden side rails at the left and right edges, small rope details, a few nails, no water, no ground, no posts on grass. Flat cream background (#F7F1E3), no drop shadow, no text, no labels, no frame, no watermark. The image is exactly 1200x600 px: the bottom 1200x400 area is the 3x1-tile footprint (one tile = 400 px), the rails and planks may rise up into the extra 200 px above; the bridge spans the full 1200 px width, horizontally centered, bottom aligned, no half-tile offset."
+  },
+  {
+    "name": "conglin_bridge_broken",
+    "image": "D:\\Sixgod\\MyGit\\common\\ai\\sweet_res_material\\conglin\\grid_40px\\conglin_40px_1280x720.png",
+    "seed": 5205,
+    "prompt": "16-bit pixel art SINGLE broken wooden bridge prop for a lush top-down bomberman-style jungle stage. Copy the exact art style of the reference image: bright cheerful colors, thick 1px dark-green selective outline, chunky hand-placed pixels, flat cel shading with 2-3 tones, top-left light, no anti-aliasing, no blur. ONE single object only: a broken 3-tile-wide wooden plank bridge seen from a 3/4 top-down view, warm brown planks running horizontally, a large broken gap in the middle with splintered plank ends and one loose plank floating, two damaged rounded side rails, no water, no ground. Flat cream background (#F7F1E3), no drop shadow, no text, no labels, no frame, no watermark. The image is exactly 1200x600 px: the bottom 1200x400 area is the 3x1-tile footprint (one tile = 400 px), the rails and broken planks may rise up into the extra 200 px above; the bridge spans the full 1200 px width, horizontally centered, bottom aligned, no half-tile offset."
+  }
+]

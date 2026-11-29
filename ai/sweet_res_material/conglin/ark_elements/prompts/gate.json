@@ -1,0 +1,8 @@
+[
+  {
+    "name": "conglin_gate",
+    "image": "D:\\Sixgod\\MyGit\\common\\ai\\sweet_res_material\\conglin\\grid_40px\\conglin_40px_1280x720.png",
+    "seed": 5203,
+    "prompt": "16-bit pixel art SINGLE multi-tile structure for a lush top-down bomberman-style jungle stage. Copy the exact art style of the reference image: vivid saturated lime-green, bright cheerful colors, thick 1px dark-green selective outline, chunky hand-placed pixels, flat cel shading with 2-3 tones, top-left light, no anti-aliasing, no blur. ONE single object only: an ancient jungle RUIN GATE, a wide stone arch built from big cracked grey stone blocks, two thick pillars, a heavy lintel, green ivy and small vines hanging over it, a little moss in the cracks, a dark shadowed hollow opening between the pillars. Front-facing 3/4 top-down view. The object sits on a flat cream background (#F7F1E3), no ground patch, no drop shadow, no text, no labels, no frame, no watermark, no characters. The image is exactly 1200x1000 px: the bottom 1200x800 area is the solid 3x2-tile footprint (3 tiles wide x 2 tiles tall, one tile = 400 px) and the arch may grow up into the extra 200 px above; the structure spans the full 1200 px width, horizontally centered, bottom aligned. Solid blocking base, no half-tile offset."
+  }
+]

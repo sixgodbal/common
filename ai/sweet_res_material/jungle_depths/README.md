@@ -9,6 +9,9 @@
 | `out/map_40x40_assembled.png` | **最终拼装地图，1600×1600（40px/格），元素底座 100% 对格** |
 | `out/map_40x40_assembled_2x.png` | 2× 最近邻预览，3200×3200 |
 | `out/map_40x40_assembled_gridcheck.png` | 40px 红线网格 + 中央 4×2 门高亮，用于验收对齐 |
+| `out/map_20x20/map_20x20.png` | **20×20 拼装地图（800×800）**，复用同一套元素逐格摆放 |
+| `out/map_20x20/floor_layer.png` | 20×20 地板层（不透明） |
+| `out/map_20x20/object_layer.png` | 20×20 物品层（透明底，墙/砖/门） |
 | `out/_elements_preview.png` | 15 个元素 8× 预览（棋盘格透明底） |
 | `out/elements/` | 40px 游戏用元素 PNG |
 | `out/layout_40x40.json` | 40×40 布局数据（0 地板 / 1 树墙 / 2 树砖 / 3 门 / 4 水 / 5 出生点 / 6 蛇纹砖） |
@@ -54,6 +57,9 @@ python tools\assemble_map.py
 
 # 5) 40px 网格验收图
 python tools\overlay_grid.py out\map_40x40_assembled.png
+
+# 6) 20×20 地图（直接复用 out\elements，逐格摆放，不调用生图）
+python tools\build_map_20x20.py
 ```
 
 ## 已知待改进

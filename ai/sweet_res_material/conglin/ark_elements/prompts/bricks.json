@@ -1,0 +1,8 @@
+[
+  {
+    "name": "conglin_bricks",
+    "image": "D:\\Sixgod\\MyGit\\common\\ai\\sweet_res_material\\conglin\\grid_40px\\conglin_40px_1280x720.png",
+    "seed": 5206,
+    "prompt": "16-bit pixel art SHEET of four destructible blocks for a lush top-down bomberman-style jungle stage. Copy the exact art style of the reference image: vivid saturated lime-green, bright cheerful colors, thick 1px dark-green selective outline, chunky hand-placed pixels, flat cel shading with 2-3 tones, top-left light, no anti-aliasing, no blur. Exactly 4 columns x 1 row of equal cells, each cell 320 wide x 480 tall, on one flat plain cream background (#F7F1E3). No grid lines, no frames, no labels, no text, no numbers, no watermark, nothing crossing cell boundaries. In every cell the block is 320 px wide and 420 px tall, bottom aligned and horizontally centered: the TOP FACE is a flat rounded square 320 x 320 px seen straight from above (not a tilted isometric cube, not a tall box), and below it a 100 px tall darker front band; no ground, no shadow, flat cream only. All four share the same size, scale and palette.\n\nBLOCK 1: grey stone brick block, flat square top face made of 2x2 stone slabs with 1px darker seams and small cracks, dark grey front band.\nBLOCK 2: the same grey stone block with green moss growing over the top face and tiny vines on the front band.\nBLOCK 3: soft grass hedge block, flat square top face of dense bright lime-green leaves with a rounded bumpy silhouette, dark soil front band.\nBLOCK 4: wooden log block, flat square top face showing pale growth rings and bark rim, dark brown bark front band."
+  }
+]
