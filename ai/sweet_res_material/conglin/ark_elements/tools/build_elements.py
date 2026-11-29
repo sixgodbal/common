@@ -39,9 +39,45 @@ def removable_mask(rgb: np.ndarray) -> np.ndarray:
     return near_bg | shadow
 
 
+def label_components(mask: np.ndarray):
+    """4-connected components; returns (labels, count) without scipy."""
+    h, w = mask.shape
+    lab = np.zeros((h, w), dtype=np.int32)
+    n = 0
+    for sy in range(h):
+        for sx in range(w):
+            if mask[sy, sx] and lab[sy, sx] == 0:
+                n += 1
+                q = deque([(sy, sx)])
+                lab[sy, sx] = n
+                while q:
+                    y, x = q.popleft()
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = y + dy, x + dx
+                        if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and lab[ny, nx] == 0:
+                            lab[ny, nx] = n
+                            q.append((ny, nx))
+    return lab, n
+
+
 def remove_bg(cell: Image.Image) -> Image.Image:
     rgb = np.array(cell.convert("RGB"))
-    free = removable_mask(rgb)
+    a = rgb.astype(np.int16)
+    mx = a.max(axis=2)
+    mn = a.min(axis=2)
+    near = (np.abs(a - BG).max(axis=2) <= 26)
+    shadow = (mx >= 185) & (mx <= 246) & ((mx - mn) <= 40) & (a[:, :, 2] <= 232) & ~near
+    alpha = np.full(near.shape, 255, dtype=np.uint8)
+
+    # cream: anything touching the border, plus big enclosed cream areas (hollow arches)
+    lab, n = label_components(near)
+    sizes = np.bincount(lab.ravel())
+    for i in range(1, n + 1):
+        if sizes[i] > 400:
+            alpha[lab == i] = 0
+
+    # background + soft cast shadow: everything connected to the outside
+    free = (near | shadow) & (alpha > 0)
     h, w = free.shape
     seen = np.zeros_like(free)
     q = deque()
@@ -62,7 +98,8 @@ def remove_bg(cell: Image.Image) -> Image.Image:
             if 0 <= ny < h and 0 <= nx < w and free[ny, nx] and not seen[ny, nx]:
                 seen[ny, nx] = True
                 q.append((ny, nx))
-    alpha = np.where(seen, 0, 255).astype(np.uint8)
+    alpha[seen] = 0
+
     # drop thin panel seams on the cell border
     alpha[:2, :] = 0
     alpha[-2:, :] = 0
@@ -71,7 +108,7 @@ def remove_bg(cell: Image.Image) -> Image.Image:
     return Image.fromarray(np.dstack([rgb, alpha]), "RGBA")
 
 
-def bleed(im: Image.Image, steps: int = 3) -> Image.Image:
+def bleed(im: Image.Image, steps: int = 10) -> Image.Image:
     a = np.array(im).astype(np.float32)
     rgb, alpha = a[:, :, :3], a[:, :, 3]
     known = alpha > 0
@@ -129,10 +166,42 @@ def binarize(im: Image.Image, thr: int = 110) -> Image.Image:
     return Image.fromarray(a, "RGBA")
 
 
+def strip_light_border(im: Image.Image, rounds: int = 2, mx_min: int = 185, sat_max: int = 55) -> Image.Image:
+    """Delete pale background/shadow pixels that still cling to the 1-2 px silhouette rim."""
+    a = np.array(im)
+    for _ in range(rounds):
+        al = a[:, :, 3] > 0
+        if not al.any():
+            break
+        trans = ~al
+        nb = np.zeros_like(al)
+        nb[1:, :] |= trans[:-1, :]
+        nb[:-1, :] |= trans[1:, :]
+        nb[:, 1:] |= trans[:, :-1]
+        nb[:, :-1] |= trans[:, 1:]
+        rgb = a[:, :, :3].astype(np.int16)
+        mx = rgb.max(axis=2)
+        mn = rgb.min(axis=2)
+        pale = (mx >= mx_min) & ((mx - mn) <= sat_max)
+        kill = al & nb & pale
+        if not kill.any():
+            break
+        a[kill, 3] = 0
+    return Image.fromarray(a, "RGBA")
+
+
 def downscale(im: Image.Image, scale: float) -> Image.Image:
     w, h = im.size
     nw, nh = max(1, round(w * scale)), max(1, round(h * scale))
-    return binarize(im.resize((nw, nh), Image.LANCZOS))
+    a = np.array(im).astype(np.float32)
+    alpha = a[:, :, 3:4] / 255.0
+    pm = np.dstack([a[:, :, :3] * alpha, a[:, :, 3:4]])  # premultiply: no cream fringe
+    small = np.array(Image.fromarray(pm.astype(np.uint8), "RGBA").resize((nw, nh), Image.LANCZOS)).astype(np.float32)
+    sa = small[:, :, 3:4] / 255.0
+    safe = np.maximum(sa, 0.25)
+    rgb = np.where(sa >= 0.25, small[:, :, :3] / safe, 0)
+    out = np.dstack([np.clip(rgb, 0, 255), small[:, :, 3:4]])
+    return strip_light_border(binarize(Image.fromarray(out.astype(np.uint8), "RGBA")))
 
 
 def put_bottom_center(im: Image.Image, canvas_w: int) -> Image.Image:
@@ -215,7 +284,7 @@ def cut_sheet(path: Path, layout) -> dict:
                 continue
             cell = sheet.crop((c * CELL_W, r * CELL_H, (c + 1) * CELL_W, (r + 1) * CELL_H))
             if kind != "floor" and r > 0:
-                cell = cell.crop((0, 4, CELL_W, CELL_H))  # drop the sliver of the row above
+                cell = cell.crop((0, 30, CELL_W, CELL_H))  # drop the floor tile bleeding in from the row above
             if kind == "floor":
                 cells[name] = (kind, cut_floor(cell))
             else:
@@ -251,6 +320,9 @@ def cut_object(path: Path, canvas_w: int) -> Image.Image:
 
 
 def main() -> None:
+    if ELEM.exists():
+        import shutil
+        shutil.rmtree(ELEM)
     for d in ("floor", "wall", "brick", "prop", "water", "deco", "compose"):
         (ELEM / d).mkdir(parents=True, exist_ok=True)
 
