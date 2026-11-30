@@ -1,0 +1,63 @@
+Ark Seedream 5.5 草地边界 / 九宫格切图
+
+生成方式：
+  项目脚本 D:\ai\git_tools\common\ai\sweet_cg\tools\ark_image.ps1
+  模型 doubao-seedream-5-5-261028
+  尺寸 2048x2048
+  纯色背景（洋红）生成后抠图，再切成 40x40 九宫格。
+
+高清风格总览：
+  边界风格总览_高清.png
+游戏尺寸预览：
+  种子边界风格总览.png
+
+风格目录：
+  A  tiles_clean    草岸泡沫：亮草边 + 深色水线 + 青色泡沫
+  B  tiles_flower   花边草岸：草边点缀白色/黄色/粉色小花
+  C  tiles_stone    苔石岸：草边嵌入青灰石头，石顶带苔藓
+  D  tiles_reed     芦苇岸：草边伸出芦苇/香蒲
+
+每个 tiles_* 目录：
+  1041_C/N/NE/E/SE/S/SW/W/NW.png   9 张 40x40 切图
+  platform.png                     120x120 整块平台
+  assembly.png                     5x5 水域拼接效果
+  grid_red.png                     带九宫格红线的拼接图
+  说明.txt
+
+弧形新设计（先不切图）：
+  弧形边界设计总览.png
+  E 双湾 / 新月岸    ark_arc_crescent_magenta.png   preview_ark_arc_crescent.png
+  F S 形岸           ark_arc_scurve_magenta.png     preview_ark_arc_scurve.png
+  G 四叶草           ark_arc_clover_magenta.png     preview_ark_arc_clover.png
+  H 波浪岸           ark_arc_wave_magenta.png       preview_ark_arc_wave.png
+  I 内环台地（附加） ark_arc_oval_magenta.png       preview_ark_arc_oval.png
+
+  说明：F / H 最接近 3x3 九宫格式，可以直接切图；
+        E / G 是特殊岛形，切图后四角空得比较多；
+        I 是两层台地/内环，不是普通边界，属于附加地形。
+
+弧形新设计 02（先不切图）：
+  弧形边界设计总览_02.png
+  J 单侧新月湾    ark_arc2_true_crescent_magenta.png   preview_ark_arc2_true_crescent.png
+  K 纯椭圆岛      ark_arc2_plain_oval_magenta.png      preview_ark_arc2_plain_oval.png
+  L 水滴 / 叶形   ark_arc2_leaf_magenta.png            preview_ark_arc2_leaf.png
+  M 云朵岸        ark_arc2_cloud_magenta.png           preview_ark_arc2_cloud.png
+  N 双岛连桥      ark_arc2_dumbbell_magenta.png        preview_ark_arc2_dumbbell.png
+  O 梯田弧岸      ark_arc2_terrace_magenta.png         preview_ark_arc2_terrace.png
+
+  说明：J 是带单侧海湾的方形，适合常规 3x3；
+        K / L / M 是特殊岛形，适合单独做小岛；
+        N 是宽哑铃形，能放进 3x3，但中间桥很窄；
+        O 是两级梯田地形，不是普通边界，属于附加地形。
+
+高清源图：
+  ark_grass_platform_clean_water.png     A 的水面展示版
+  ark_grass_platform_clean_magenta.png   A 的抠图源
+  ark_grass_flower_magenta.png           B 的抠图源
+  ark_grass_stone_magenta.png            C 的抠图源
+  ark_grass_reed_magenta.png             D 的抠图源
+  ark_grass_platform_01.png              初稿，有明显内缝，不推荐
+
+注意：
+  40x40 是游戏内尺寸。从 2048 缩到 40 后，小花、石头、芦苇的细节会变少。
+  如果需要更高分辨率，可以按 80x80 或 120x120 重新切图。

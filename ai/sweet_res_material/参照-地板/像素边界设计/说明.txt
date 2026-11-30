@@ -1,0 +1,13 @@
+像素风草地边界设计稿
+
+按项目规范重做：40x40、真像素、硬边、1px 描边、少量抖动、无模糊无渐变。
+整块 3x3 平台统一外边界，9 张拼起来内缝不描边。
+
+A  草岸泡沫：亮草边 3px + 深水线 2px + 青色泡沫 2px
+B  花边草岸：A + 1px 小白花/粉花/黄花
+C  苔石岸：A + 2~3px 像素石头，石顶带苔藓
+D  泥土断崖：草边 + 泥土/碎石外缘 + 1px 暗线，无泡沫
+E  芦苇岸：A + 1px 像素芦苇，部分带棕色穗
+
+目录：style_A_grass / style_B_flower / style_C_stone / style_D_earth / style_E_reed
+每个目录内：1041_C/N/NE/E/SE/S/SW/W/NW.png + platform.png + assembly.png

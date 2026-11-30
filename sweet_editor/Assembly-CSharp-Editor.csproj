@@ -61,6 +61,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Editor\BuildAndroid.cs" />
+    <Compile Include="Assets\waternew\Editor\WaterNewMenu.cs" />
     <Compile Include="Assets\Editor\AndroidSeedBuilder.cs" />
     <Compile Include="Assets\Editor\MapEditorSettingsMenu.cs" />
   </ItemGroup>

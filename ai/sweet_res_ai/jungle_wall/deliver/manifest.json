@@ -1,0 +1,111 @@
+{
+  "wall": [
+    {
+      "id": "2201",
+      "src": "2201_tree_trunk",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2201.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2202",
+      "src": "2202_bush",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2202.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2203",
+      "src": "2203_fern",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2203.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2204",
+      "src": "2204_boulder",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2204.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2205",
+      "src": "2205_stones",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2205.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2206",
+      "src": "2206_mushrooms",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2206.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2207",
+      "src": "2207_fallen_log",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2207.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2208",
+      "src": "2208_totem",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2208.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2209",
+      "src": "2209_carnivorous_plant",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2209.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2210",
+      "src": "2210_bamboo",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2210.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2211",
+      "src": "2211_stump",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2211.png",
+      "w": 42,
+      "h": 81
+    },
+    {
+      "id": "2212",
+      "src": "2212_crystal",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\wall\\2212.png",
+      "w": 42,
+      "h": 81
+    }
+  ],
+  "compose": [
+    {
+      "id": "2213",
+      "src": "2213_great_tree",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\compose\\2213.png",
+      "w": 80,
+      "h": 89
+    },
+    {
+      "id": "2214",
+      "src": "2214_shrine",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\compose\\2214.png",
+      "w": 120,
+      "h": 108
+    },
+    {
+      "id": "2215",
+      "src": "2215_vine_wall",
+      "file": "D:\\ai\\git_tools\\common\\ai\\sweet_cg\\jungle_wall\\deliver\\compose\\2215.png",
+      "w": 320,
+      "h": 107
+    }
+  ]
+}

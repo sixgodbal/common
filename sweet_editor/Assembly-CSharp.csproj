@@ -79,6 +79,7 @@
     <Compile Include="Assets\Scripts\MapEditorSettings.cs" />
     <Compile Include="Assets\Scripts\TeamSpawnPosItem.cs" />
     <Compile Include="Assets\Scripts\MapItem.cs" />
+    <Compile Include="Assets\waternew\Scripts\WaterNewWater.cs" />
     <Compile Include="Assets\Scripts\MapEditorSettingsPanel.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -88,6 +89,7 @@
     <None Include="Assets\StreamingAssets\libs\Pngyu\mingwm10.dll" />
     <None Include="Assets\libs\Pngyu\QtCore4.dll" />
     <None Include="Assets\libs\Pngyu\libgcc_s_dw2-1.dll" />
+    <None Include="Assets\waternew\Shaders\WaterRipple.shader" />
     <None Include="Assets\StreamingAssets\libs\Pngyu\libgcc_s_dw2-1.dll" />
     <None Include="Assets\StreamingAssets\libs\Pngyu\QtGui4.dll" />
     <None Include="Assets\StreamingAssets\libs\Pngyu\QtCore4.dll" />

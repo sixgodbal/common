@@ -1,0 +1,11 @@
+[2026-11-30T10:10:38.670Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-11-30T10:10:43.449Z] image request from=127.0.0.1 model=doubao-seedream-5-5->doubao-seedream-5-5-261028 size=1K response_format=url image=no prompt_len=33
+[2026-11-30T10:10:51.287Z] image ok model=doubao-seedream-5-5-261028 size=1K images=1
+[2026-11-30T10:11:08.979Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=4K response_format=b64_json image=no prompt_len=71 dropped=n
+[2026-11-30T10:11:09.033Z] image upstream HTTP 400: {"code":"InvalidParameter","message":"The parameter `size` specified in the request are not valid: must be 'WIDTHxHEIGHT' or a supported size preset. Request id: 021796033469809fe72bfc0272752ca5305ae414c6616a3cb48b6","param":"size","type":"BadRequest"}
+[2026-11-30T10:12:02.544Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-11-30T10:12:06.671Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no prompt_len=92 dropped=n
+[2026-11-30T10:12:17.564Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-11-30T10:12:49.087Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-11-30T10:12:54.076Z] image request from=127.0.0.1 model=doubao-seedream-4-0-20260415->doubao-seedream-4-0-20260415 size=1K response_format=b64_json image=no prompt_len=74 dropped=n
+[2026-11-30T10:13:01.220Z] image ok model=doubao-seedream-4-0-20260415 size=1K images=1
