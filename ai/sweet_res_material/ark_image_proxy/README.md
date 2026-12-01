@@ -12,8 +12,8 @@
 ## 启动 / 停止
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "D:\ai\git_tools\common\ai\sweet_res_material\ark_image_proxy\start.ps1"
-powershell -NoProfile -ExecutionPolicy Bypass -File "D:\ai\git_tools\common\ai\sweet_res_material\ark_image_proxy\stop.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Sixgod\MyGit\common\ai\sweet_res_material\ark_image_proxy\start.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Sixgod\MyGit\common\ai\sweet_res_material\ark_image_proxy\stop.ps1"
 ```
 
 默认监听 `127.0.0.1:8790`。启动脚本是后台运行（无窗口），PID 写入 `logs\proxy.pid`。
@@ -26,23 +26,30 @@ Invoke-RestMethod http://127.0.0.1:8790/health
 
 ## OpenCode 配置
 
-`~/.config/opencode/opencode.jsonc` 中图片模型这样配（当前已配好）：
+`~/.config/opencode/opencode.jsonc` 中图片模型这样配（当前已配好）。实际做法是把**整个 ark provider** 的
+`baseURL` 指到代理，代理会把聊天等非图片请求原样透传；图片模型再加 `low/medium/high` 三个尺寸变体：
 
 ```jsonc
-"doubao-seedream-5-5": {
-  "modelID": "doubao-seedream-5-5-261028",
-  "name": "Seedream 5.5",
-  "type": "image",
-  "package": "@opencode/ai/providers/openai-compatible/images",
+"ark": {
+  "package": "@opencode/ai/providers/openai-compatible",
   "settings": {
-    "baseURL": "http://127.0.0.1:8790/v1"
+    "baseURL": "http://127.0.0.1:8790/v1",
+    "apiKey": "ark-..."
   },
-  "variants": [
-    { "id": "low", "body": { "size": "1K" } },
-    { "id": "medium", "body": { "size": "1.5K" } },
-    { "id": "high", "body": { "size": "2K" } }
-  ]
-}
+  "models": {
+    "doubao-seedream-5-5": {
+      "modelID": "doubao-seedream-5-5-261028",
+      "name": "Doubao Seedream 5.5",
+      "type": "image",
+      "variants": [
+        { "id": "low", "body": { "size": "1K" } },
+        { "id": "medium", "body": { "size": "1.5K" } },
+        { "id": "high", "body": { "size": "2K" } }
+      ]
+    }
+  }
+},
+"experimental": { "image_generate": { "model": "ark/doubao-seedream-5-5#high" } }
 ```
 
 模型引用：`ark/doubao-seedream-5-5#high`。
@@ -112,18 +119,18 @@ prompt 内容（只记长度）。超过 5 MB 自动轮转为 `.1`。
 一条命令安装 / 卸载登录自启（写入当前用户的 Startup 目录，不需要管理员权限）：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "D:\ai\git_tools\common\ai\sweet_res_material\ark_image_proxy\install_autostart.ps1"
-powershell -NoProfile -ExecutionPolicy Bypass -File "D:\ai\git_tools\common\ai\sweet_res_material\ark_image_proxy\uninstall_autostart.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Sixgod\MyGit\common\ai\sweet_res_material\ark_image_proxy\install_autostart.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Sixgod\MyGit\common\ai\sweet_res_material\ark_image_proxy\uninstall_autostart.ps1"
 ```
 
 也可以手动在 `shell:startup` 放快捷方式，目标填：
 
 ```text
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\ai\git_tools\common\ai\sweet_res_material\ark_image_proxy\start.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\Sixgod\MyGit\common\ai\sweet_res_material\ark_image_proxy\start.ps1"
 ```
 
 或用计划任务：
 
 ```powershell
-schtasks /Create /SC ONLOGON /TN "ArkImageProxy" /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\ai\git_tools\common\ai\sweet_res_material\ark_image_proxy\start.ps1\"" /F
+schtasks /Create /SC ONLOGON /TN "ArkImageProxy" /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\Sixgod\MyGit\common\ai\sweet_res_material\ark_image_proxy\start.ps1\"" /F
 ```
