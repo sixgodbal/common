@@ -15,6 +15,6 @@
     "max_results": 3000,
     "workers": 0,
     "always_on_top": false,
-    "window_geometry": "1180x780+370+100"
+    "window_geometry": "1180x780+-2013+173"
   }
 }

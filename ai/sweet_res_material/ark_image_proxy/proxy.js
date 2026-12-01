@@ -170,12 +170,19 @@ function download(url) {
   });
 }
 
-async function handleImageGeneration(req, res, bodyBuf) {
+async function handleImageGeneration(req, res, bodyBuf, contentType) {
+  const type = String(contentType || '');
+  const isMultipart = /^multipart\/form-data/i.test(type);
   let body;
-  try {
-    body = JSON.parse(bodyBuf.toString('utf8'));
-  } catch {
-    return sendError(res, 400, 'Invalid JSON request body.', 'invalid_request_error');
+  if (isMultipart) {
+    body = multipartToJson(bodyBuf, type);
+    if (!body) return sendError(res, 400, 'Unreadable multipart request body.', 'invalid_request_error');
+  } else {
+    try {
+      body = JSON.parse(bodyBuf.toString('utf8'));
+    } catch {
+      return sendError(res, 400, 'Invalid JSON request body.', 'invalid_request_error');
+    }
   }
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return sendError(res, 400, 'Request body must be a JSON object.', 'invalid_request_error');
@@ -198,6 +205,10 @@ async function handleImageGeneration(req, res, bodyBuf) {
   for (const field of ARK_IMAGE_FIELDS) {
     if (body[field] !== undefined) payload[field] = body[field];
   }
+  const refs = collectReferenceImages(body);
+  if (!payload.image && refs.length > 0) {
+    payload.image = refs.length === 1 ? refs[0] : refs;
+  }
   // Ark expects a JSON string for sequential generation mode, not an object.
   if (payload.sequential_image_generation && typeof payload.sequential_image_generation === 'object') {
     payload.sequential_image_generation = payload.sequential_image_generation.mode || 'disabled';
@@ -215,7 +226,7 @@ async function handleImageGeneration(req, res, bodyBuf) {
   log(
     `image request from=${req.socket.remoteAddress} model=${requestedModel}->${arkModel} ` +
     `size=${payload.size} response_format=${wantsB64 ? 'b64_json' : 'url'} ` +
-    `image=${body.image ? 'yes' : 'no'} prompt_len=${body.prompt.length}` +
+    `image=${body.image ? 'yes' : 'no'} refs=${refs.length} prompt_len=${body.prompt.length}` +
     (dropped.length ? ` dropped=${dropped.join(',')}` : '')
   );
 
@@ -275,6 +286,109 @@ async function handleImageGeneration(req, res, bodyBuf) {
   sendJson(res, 200, parsed);
 }
 
+// Parse multipart/form-data without third-party deps. OpenCode's image
+// provider sends edits as multipart with image files under `image` / `image[]`.
+function parseMultipart(buf, boundary) {
+  const parts = [];
+  const delim = Buffer.from(`--${boundary}`);
+  let pos = buf.indexOf(delim);
+  while (pos !== -1) {
+    pos += delim.length;
+    if (buf[pos] === 45 && buf[pos + 1] === 45) break; // closing "--"
+    if (buf[pos] === 13 && buf[pos + 1] === 10) pos += 2;
+    const next = buf.indexOf(delim, pos);
+    if (next === -1) break;
+    let end = next;
+    if (buf[end - 2] === 13 && buf[end - 1] === 10) end -= 2;
+    const part = buf.subarray(pos, end);
+    const headerEnd = part.indexOf('\r\n\r\n');
+    if (headerEnd !== -1) {
+      const headerText = part.subarray(0, headerEnd).toString('utf8');
+      const nameMatch = /name="([^"]*)"/i.exec(headerText);
+      const filenameMatch = /filename="([^"]*)"/i.exec(headerText);
+      const typeMatch = /content-type:\s*([^\r\n]+)/i.exec(headerText);
+      parts.push({
+        name: nameMatch ? nameMatch[1] : '',
+        filename: filenameMatch ? filenameMatch[1] : undefined,
+        contentType: typeMatch ? typeMatch[1].trim() : undefined,
+        data: part.subarray(headerEnd + 4),
+      });
+    }
+    pos = next;
+  }
+  return parts;
+}
+
+function multipartToJson(buf, contentType) {
+  const m = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType || '');
+  if (!m) return null;
+  const boundary = (m[1] || m[2] || '').trim();
+  if (!boundary) return null;
+  const body = {};
+  const images = [];
+  for (const part of parseMultipart(buf, boundary)) {
+    if (part.name === 'mask') continue;
+    const isFile = part.filename !== undefined || (part.contentType !== undefined && part.data.length > 0);
+    if (isFile) {
+      if (part.data.length > 0) {
+        const mime = part.contentType || 'image/png';
+        images.push(`data:${mime};base64,${part.data.toString('base64')}`);
+      }
+      continue;
+    }
+    const value = part.data.toString('utf8');
+    if (/^image(\[\])?$/i.test(part.name)) {
+      if (value.trim()) images.push(value.trim());
+      continue;
+    }
+    body[part.name] = value;
+  }
+  if (images.length > 0) body.images = images;
+  if (body.n !== undefined) body.n = Number(body.n);
+  if (body.watermark !== undefined) body.watermark = body.watermark === 'true';
+  return body;
+}
+
+// OpenCode's openai-compatible image provider can send reference images in two
+// shapes: JSON `input_references` (imageInput: "references") or OpenAI-style
+// `images` / `image[]`. Ark takes them as `image` (a URL, raw base64, or an
+// array of both). Convert data URLs to raw base64 and drop the rest.
+function arkImageValue(value, contentType) {
+  const s = typeof value === 'string' ? value.trim() : '';
+  if (!s) return null;
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^data:/i.test(s)) return s;
+  // Ark validates `image` as a URL, so raw base64 must be wrapped as a data URL.
+  if (/^[A-Za-z0-9+/=\s]+$/.test(s)) {
+    return `data:${contentType || 'image/png'};base64,${s.replace(/\s+/g, '')}`;
+  }
+  return s;
+}
+
+function collectReferenceImages(body) {
+  const out = [];
+  const push = (v) => {
+    const img = arkImageValue(v);
+    if (img) out.push(img);
+  };
+  if (Array.isArray(body.input_references)) {
+    for (const ref of body.input_references) {
+      if (ref && typeof ref === 'object') {
+        push(ref.image_url && typeof ref.image_url === 'object' ? ref.image_url.url : ref.image_url ?? ref.url ?? ref.value);
+      } else {
+        push(ref);
+      }
+    }
+  }
+  for (const key of ['images', 'image[]']) {
+    if (Array.isArray(body[key])) body[key].forEach(push);
+  }
+  if (typeof body.mask === 'string') {
+    // Ark has no mask parameter; ignore it rather than failing upstream.
+  }
+  return out;
+}
+
 function handlePassthrough(req, res) {
   const key = readKey();
   const target = upstreamUrl(req.url);
@@ -322,7 +436,11 @@ const server = http.createServer((req, res) => {
     });
   }
 
-  if (req.method === 'POST' && (pathname === '/v1/images/generations' || pathname === '/images/generations')) {
+  if (
+    req.method === 'POST' &&
+    (pathname === '/v1/images/generations' || pathname === '/images/generations' ||
+      pathname === '/v1/images/edits' || pathname === '/images/edits')
+  ) {
     const chunks = [];
     let total = 0;
     let tooBig = false;
@@ -339,7 +457,7 @@ const server = http.createServer((req, res) => {
     });
     req.on('end', () => {
       if (tooBig) return;
-      handleImageGeneration(req, res, Buffer.concat(chunks)).catch((err) => {
+      handleImageGeneration(req, res, Buffer.concat(chunks), req.headers['content-type']).catch((err) => {
         log(`image handler error: ${err.stack || err.message}`);
         if (!res.headersSent) sendError(res, 500, `Proxy error: ${err.message}`);
       });

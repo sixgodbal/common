@@ -47,6 +47,12 @@ Invoke-RestMethod http://127.0.0.1:8790/health
 
 模型引用：`ark/doubao-seedream-5-5#high`。
 
+`/images/edits` 也已支持：OpenCode 带参考图时发来的 `multipart/form-data`
+（`image` / `image[]` 文件字段）会被解析并转成 `data:<mime>;base64,...`，
+写入方舟的 `image` 字段再转发到 `/images/generations`；多张参考图会变成
+`image` 数组。JSON 形式的 `input_references`、`images`、`image[]` 同样会转换。
+方舟只接受 URL 或 data URL，裸 base64 会被判为非法 URL。
+
 Seedream 5.5 支持的分辨率档位是 `1K` / `1.5K` / `2K`（官方文档没有 4K 档），所以
 `#low` = 1K、`#medium` = 1.5K、`#high` = 2K。Seedream 4.0 支持 `1K` / `2K` / `4K`，
 配置里它的 `#high` 为 4K。

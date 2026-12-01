@@ -9,3 +9,40 @@
 [2026-11-30T10:12:49.087Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
 [2026-11-30T10:12:54.076Z] image request from=127.0.0.1 model=doubao-seedream-4-0-20260415->doubao-seedream-4-0-20260415 size=1K response_format=b64_json image=no prompt_len=74 dropped=n
 [2026-11-30T10:13:01.220Z] image ok model=doubao-seedream-4-0-20260415 size=1K images=1
+[2026-12-01T07:30:47.162Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no prompt_len=2061 dropped=n
+[2026-12-01T07:31:03.287Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T07:33:11.757Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-01T07:43:35.712Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-01T07:43:45.434Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1662 dropped=n,images
+[2026-12-01T07:43:45.666Z] image upstream HTTP 400: {"code":"InvalidParameter","message":"The parameter `image` specified in the request are not valid: invalid url specified: \"iVBORw0KGgoAAAANSUhEUgAAA4IAAAE0CAYAAAB5BY0gAAEAAElEQVR4nOx9d5wdV339zOv7tvfVqq16L+5yEZZ7L2ADptq0BEgChhDiJEBMjUkoTmgGzA8bDNhgwLjj\". Request id: 02179611102562566eaec7f9618b149ae48154363bc9cad810090","param":"image","type":"BadRequest"}
+[2026-12-01T07:44:16.493Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-01T07:44:26.552Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1662 dropped=n,images
+[2026-12-01T07:44:47.604Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T07:47:52.809Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1621 dropped=n,images
+[2026-12-01T07:48:12.633Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T08:32:45.425Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=2706 dropped=n,images
+[2026-12-01T08:33:08.527Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T08:42:36.652Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1996 dropped=n,images
+[2026-12-01T08:43:01.102Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T09:03:05.378Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=2 prompt_len=473 dropped=n,images
+[2026-12-01T09:03:20.609Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T09:28:15.388Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=542 dropped=n,images
+[2026-12-01T09:28:37.919Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T09:51:37.419Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=327 dropped=n
+[2026-12-01T09:51:51.497Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:01:22.561Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1099 dropped=n,images
+[2026-12-01T10:01:22.563Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1170 dropped=n,images
+[2026-12-01T10:01:41.313Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:01:41.523Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:04:41.456Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1117 dropped=n,images
+[2026-12-01T10:04:41.458Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1103 dropped=n,images
+[2026-12-01T10:04:41.460Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1173 dropped=n,images
+[2026-12-01T10:04:41.461Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1140 dropped=n,images
+[2026-12-01T10:04:54.086Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:04:59.322Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:05:01.041Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:05:01.267Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:06:48.044Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=246 dropped=n
+[2026-12-01T10:06:59.883Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-01T10:22:33.084Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=289 dropped=n
+[2026-12-01T10:22:44.489Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
