@@ -2,7 +2,6 @@
   "version": 1,
   "settings": {
     "paths": [
-      "D:\\sixgod\\gitproject\\test\\Code",
       "D:\\sixgod\\gitproject\\slgconfiguration"
     ],
     "extensions": "xlsx",
@@ -15,6 +14,6 @@
     "max_results": 3000,
     "workers": 0,
     "always_on_top": false,
-    "window_geometry": "1180x780+-2013+173"
+    "window_geometry": "1180x780+421+139"
   }
 }
