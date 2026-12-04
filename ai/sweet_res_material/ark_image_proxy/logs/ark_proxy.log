@@ -67,3 +67,21 @@
 [2026-12-01T15:43:58.426Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
 [2026-12-01T15:54:16.769Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=230 dropped=n,images
 [2026-12-01T15:54:40.709Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-03T06:22:51.077Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=1499 dropped=n,images
+[2026-12-03T06:23:20.181Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:53:36.519Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=360 dropped=n
+[2026-12-04T08:53:36.537Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=399 dropped=n
+[2026-12-04T08:53:36.539Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=354 dropped=n
+[2026-12-04T08:53:36.541Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=350 dropped=n
+[2026-12-04T08:53:36.542Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=377 dropped=n
+[2026-12-04T08:53:55.459Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:53:57.826Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:53:58.628Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:53:58.974Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:53:59.922Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:57:01.460Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=425 dropped=n
+[2026-12-04T08:57:01.465Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=436 dropped=n
+[2026-12-04T08:57:01.470Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=0 prompt_len=424 dropped=n
+[2026-12-04T08:57:18.015Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:57:19.160Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-04T08:57:20.327Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
