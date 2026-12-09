@@ -1,35 +1,47 @@
 using System.IO;
+using System.Linq;
 
 namespace ShapeEditor.Config;
 
-/// 所有资源路径都由 settings.json 中的两个目录推导：Unity 工程目录下的 Assets，以及配置表目录下的 Battle 表。
+/// 所有资源路径都由 Config.txt 中的两个目录推导：Unity 工程目录下的 Assets，以及配置表目录下的 Battle 表。
+/// 目录为空时路径也为空，读取方会直接视为不存在。
 public sealed class AssetPaths
 {
     public AssetPaths(string unityProjectDir, string configTableDir)
     {
-        UnityProjectDir = Path.GetFullPath(unityProjectDir);
-        ConfigTableDir = Path.GetFullPath(configTableDir);
+        UnityProjectDir = unityProjectDir;
+        ConfigTableDir = configTableDir;
     }
 
     public string UnityProjectDir { get; }
 
     public string ConfigTableDir { get; }
 
-    public string AssetRoot => Path.Combine(UnityProjectDir, "Assets");
+    public string AssetRoot => Under(UnityProjectDir, "Assets");
 
-    public string ShapeDir => Path.Combine(AssetRoot, "Data", "Shape");
+    public string ShapeDir => Under(AssetRoot, "Data", "Shape");
 
-    public string MarkDir => Path.Combine(AssetRoot, "Data", "Prefabs", "Mark");
+    public string MarkDir => Under(AssetRoot, "Data", "Prefabs", "Mark");
 
-    public string SpriteDir => Path.Combine(AssetRoot, "Data", "Sprites");
+    public string SpriteDir => Under(AssetRoot, "Data", "Sprites");
 
-    public string FlyItemXlsx => Path.Combine(ConfigTableDir, "Battle", "FlyItem.xlsx");
+    public string FlyItemXlsx => Under(ConfigTableDir, "Battle", "FlyItem.xlsx");
 
-    public string ShapeConfigXlsx => Path.Combine(ConfigTableDir, "Battle", "Shape.xlsx");
+    public string ShapeConfigXlsx => Under(ConfigTableDir, "Battle", "Shape.xlsx");
 
     public string MarkPrefabPath(int markId)
     {
         string name = markId == 0 ? "mark" : "mark_" + markId;
-        return Path.Combine(MarkDir, name + ".prefab");
+        return Under(MarkDir, name + ".prefab");
+    }
+
+    private static string Under(string root, params string[] parts)
+    {
+        if (string.IsNullOrEmpty(root))
+        {
+            return string.Empty;
+        }
+
+        return Path.Combine(new[] { root }.Concat(parts).ToArray());
     }
 }

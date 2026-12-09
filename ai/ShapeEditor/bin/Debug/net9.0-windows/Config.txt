@@ -1,0 +1,12 @@
+# 阵型编辑器目录配置
+# 每个段下列出候选目录，按从上到下的顺序查找，第一个存在的目录即为当前使用的目录。
+# 以 # 或 ; 开头的行是注释。
+# 用“浏览”选择的目录会自动排到最前面并保存（保存时会按本格式重写本文件）。
+
+[UnityProjectDirs]
+D:\sixgod\gitproject\test\Code\Demo
+D:\sixgod\Svn\test\Code\Demo
+
+[ConfigTableDirs]
+D:\sixgod\gitproject\test\Xls\xls
+D:\sixgod\Svn\test\Xls\xls

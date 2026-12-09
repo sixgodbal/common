@@ -76,7 +76,7 @@ public partial class MainForm
         Panel panelLeft = new Panel();
         Panel panelRight = new Panel();
 
-        GroupBox gbRoot = NewGroup("目录配置 (settings.json)", 6, 6, 286, 152);
+        GroupBox gbRoot = NewGroup("目录配置 (Config.txt)", 6, 6, 286, 152);
         gbRoot.Controls.Add(NewLabel("Unity 工程目录:", 10, 22));
         this.txtUnityDir.SetBounds(10, 42, 200, 23);
         this.btnBrowseUnity.SetBounds(214, 41, 60, 25);

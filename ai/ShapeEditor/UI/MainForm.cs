@@ -31,8 +31,8 @@ public partial class MainForm : Form
         InitializeComponent();
         WireEvents();
         settings = EditorSettingsStore.Load(out startupWarning);
-        txtUnityDir.Text = settings.UnityProjectDirs[0];
-        txtConfigDir.Text = settings.ConfigTableDirs[0];
+        txtUnityDir.Text = settings.UnityProjectDirs.FirstOrDefault() ?? string.Empty;
+        txtConfigDir.Text = settings.ConfigTableDirs.FirstOrDefault() ?? string.Empty;
         grid.BrushProvider = BuildBrush;
         ApplyDefaults();
         ReloadAssets();
@@ -94,7 +94,7 @@ public partial class MainForm : Form
 
     private void ReloadAssets()
     {
-        PreferInputDirs();
+        bool changed = PreferInputDirs();
         List<string> warnings = new List<string>();
         if (startupWarning != null)
         {
@@ -105,23 +105,22 @@ public partial class MainForm : Form
         string unityDir = DirectoryFinder.FindFirstExisting(settings.UnityProjectDirs);
         if (unityDir == null)
         {
-            warnings.Add("未找到 Unity 工程目录，已尝试: " + string.Join(", ", settings.UnityProjectDirs));
-            unityDir = settings.UnityProjectDirs[0];
+            warnings.Add("未找到 Unity 工程目录，已尝试: " + Describe(settings.UnityProjectDirs));
+            unityDir = settings.UnityProjectDirs.FirstOrDefault() ?? string.Empty;
         }
 
         string configDir = DirectoryFinder.FindFirstExisting(settings.ConfigTableDirs);
         if (configDir == null)
         {
-            warnings.Add("未找到配置表目录，已尝试: " + string.Join(", ", settings.ConfigTableDirs));
-            configDir = settings.ConfigTableDirs[0];
+            warnings.Add("未找到配置表目录，已尝试: " + Describe(settings.ConfigTableDirs));
+            configDir = settings.ConfigTableDirs.FirstOrDefault() ?? string.Empty;
         }
 
         txtUnityDir.Text = unityDir;
         txtConfigDir.Text = configDir;
-        string saveWarning = SaveSettings(settings);
-        if (saveWarning != null)
+        if (changed)
         {
-            warnings.Add(saveWarning);
+            AddWarning(warnings, SaveSettings(settings));
         }
 
         paths = new AssetPaths(unityDir, configDir);
@@ -146,20 +145,30 @@ public partial class MainForm : Form
         SetStatus(warnings.Count == 0 ? "已读取 Unity 工程: " + paths.UnityProjectDir : string.Join("； ", warnings));
     }
 
-    /// 输入框中已存在的目录优先使用，并写入配置列表的最前面。
-    private void PreferInputDirs()
+    /// 输入框中已存在的目录优先使用，并移到配置列表的最前面；返回列表是否有变化。
+    private bool PreferInputDirs()
     {
+        bool changed = false;
         string unityInput = txtUnityDir.Text.Trim();
-        if (Directory.Exists(unityInput))
+        if (Directory.Exists(unityInput) && settings.UnityProjectDirs.FirstOrDefault() != unityInput)
         {
             settings.PreferUnityProjectDir(unityInput);
+            changed = true;
         }
 
         string configInput = txtConfigDir.Text.Trim();
-        if (Directory.Exists(configInput))
+        if (Directory.Exists(configInput) && settings.ConfigTableDirs.FirstOrDefault() != configInput)
         {
             settings.PreferConfigTableDir(configInput);
+            changed = true;
         }
+
+        return changed;
+    }
+
+    private static string Describe(List<string> dirs)
+    {
+        return dirs.Count == 0 ? "（Config.txt 中未配置）" : string.Join(", ", dirs);
     }
 
     private static void AddWarning(List<string> warnings, string warning)
@@ -179,7 +188,7 @@ public partial class MainForm : Form
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
-            return "保存 settings.json 失败: " + e.Message;
+            return "保存 Config.txt 失败: " + e.Message;
         }
     }
 

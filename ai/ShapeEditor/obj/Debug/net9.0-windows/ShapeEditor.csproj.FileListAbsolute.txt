@@ -37,3 +37,4 @@ D:\ai\git_tools\common\ai\ShapeEditor\obj\Debug\net9.0-windows\refint\ShapeEdito
 D:\ai\git_tools\common\ai\ShapeEditor\obj\Debug\net9.0-windows\ShapeEditor.pdb
 D:\ai\git_tools\common\ai\ShapeEditor\obj\Debug\net9.0-windows\ShapeEditor.genruntimeconfig.cache
 D:\ai\git_tools\common\ai\ShapeEditor\obj\Debug\net9.0-windows\ref\ShapeEditor.dll
+D:\ai\git_tools\common\ai\ShapeEditor\bin\Debug\net9.0-windows\Config.txt
