@@ -5,10 +5,10 @@ namespace ShapeEditor.Config;
 /// 所有资源路径都由 settings.json 中的两个目录推导：Unity 工程目录下的 Assets，以及配置表目录下的 Battle 表。
 public sealed class AssetPaths
 {
-    public AssetPaths(EditorSettings settings)
+    public AssetPaths(string unityProjectDir, string configTableDir)
     {
-        UnityProjectDir = Path.GetFullPath(settings.UnityProjectDir);
-        ConfigTableDir = Path.GetFullPath(settings.ConfigTableDir);
+        UnityProjectDir = Path.GetFullPath(unityProjectDir);
+        ConfigTableDir = Path.GetFullPath(configTableDir);
     }
 
     public string UnityProjectDir { get; }

@@ -1,4 +1,10 @@
 {
-  "UnityProjectDir": "D:\\sixgod\\gitproject\\test\\Code\\Demo",
-  "ConfigTableDir": "D:\\sixgod\\gitproject\\test\\Xls\\xls"
+  "UnityProjectDirs": [
+    "D:\\sixgod\\gitproject\\test\\Code\\Demo",
+    "D:\\sixgod\\Svn\\test\\Code\\Demo"
+  ],
+  "ConfigTableDirs": [
+    "D:\\sixgod\\gitproject\\test\\Xls\\xls",
+    "D:\\sixgod\\Svn\\test\\Xls\\xls"
+  ]
 }

@@ -23,15 +23,16 @@ public partial class MainForm : Form
     private AssetPaths paths;
     private SpriteLookup sprites;
     private Dictionary<string, string> shapeDescriptions = new Dictionary<string, string>();
+    private EditorSettings settings;
     private string startupWarning;
 
     public MainForm()
     {
         InitializeComponent();
         WireEvents();
-        EditorSettings settings = EditorSettingsStore.Load(out startupWarning);
-        txtUnityDir.Text = settings.UnityProjectDir;
-        txtConfigDir.Text = settings.ConfigTableDir;
+        settings = EditorSettingsStore.Load(out startupWarning);
+        txtUnityDir.Text = settings.UnityProjectDirs[0];
+        txtConfigDir.Text = settings.ConfigTableDirs[0];
         grid.BrushProvider = BuildBrush;
         ApplyDefaults();
         ReloadAssets();
@@ -93,16 +94,37 @@ public partial class MainForm : Form
 
     private void ReloadAssets()
     {
-        string unityDir = txtUnityDir.Text.Trim();
-        string configDir = txtConfigDir.Text.Trim();
-        if (unityDir.Length == 0 || configDir.Length == 0)
+        PreferInputDirs();
+        List<string> warnings = new List<string>();
+        if (startupWarning != null)
         {
-            SetStatus("请填写 Unity 工程目录和配置表目录");
-            return;
+            warnings.Add(startupWarning);
+            startupWarning = null;
         }
 
-        string saveWarning = SaveSettings(unityDir, configDir);
-        paths = new AssetPaths(new EditorSettings { UnityProjectDir = unityDir, ConfigTableDir = configDir });
+        string unityDir = DirectoryFinder.FindFirstExisting(settings.UnityProjectDirs);
+        if (unityDir == null)
+        {
+            warnings.Add("未找到 Unity 工程目录，已尝试: " + string.Join(", ", settings.UnityProjectDirs));
+            unityDir = settings.UnityProjectDirs[0];
+        }
+
+        string configDir = DirectoryFinder.FindFirstExisting(settings.ConfigTableDirs);
+        if (configDir == null)
+        {
+            warnings.Add("未找到配置表目录，已尝试: " + string.Join(", ", settings.ConfigTableDirs));
+            configDir = settings.ConfigTableDirs[0];
+        }
+
+        txtUnityDir.Text = unityDir;
+        txtConfigDir.Text = configDir;
+        string saveWarning = SaveSettings(settings);
+        if (saveWarning != null)
+        {
+            warnings.Add(saveWarning);
+        }
+
+        paths = new AssetPaths(unityDir, configDir);
         sprites = new SpriteLookup(paths);
         grid.Sprites = sprites;
 
@@ -114,17 +136,45 @@ public partial class MainForm : Form
         RefreshSelectionLabels();
         RefreshMarkPreview();
 
-        string assetWarning = Directory.Exists(paths.AssetRoot) ? null : "Unity 工程目录下没有 Assets 文件夹";
-        string warning = startupWarning ?? saveWarning ?? assetWarning ?? flyWarning ?? descriptionWarning;
-        startupWarning = null;
-        SetStatus(warning ?? "已读取 Unity 工程: " + paths.UnityProjectDir);
+        if (Directory.Exists(unityDir) && !Directory.Exists(paths.AssetRoot))
+        {
+            warnings.Add("Unity 工程目录下没有 Assets 文件夹: " + unityDir);
+        }
+
+        AddWarning(warnings, flyWarning);
+        AddWarning(warnings, descriptionWarning);
+        SetStatus(warnings.Count == 0 ? "已读取 Unity 工程: " + paths.UnityProjectDir : string.Join("； ", warnings));
     }
 
-    private static string SaveSettings(string unityDir, string configDir)
+    /// 输入框中已存在的目录优先使用，并写入配置列表的最前面。
+    private void PreferInputDirs()
+    {
+        string unityInput = txtUnityDir.Text.Trim();
+        if (Directory.Exists(unityInput))
+        {
+            settings.PreferUnityProjectDir(unityInput);
+        }
+
+        string configInput = txtConfigDir.Text.Trim();
+        if (Directory.Exists(configInput))
+        {
+            settings.PreferConfigTableDir(configInput);
+        }
+    }
+
+    private static void AddWarning(List<string> warnings, string warning)
+    {
+        if (warning != null)
+        {
+            warnings.Add(warning);
+        }
+    }
+
+    private static string SaveSettings(EditorSettings settings)
     {
         try
         {
-            EditorSettingsStore.Save(new EditorSettings { UnityProjectDir = unityDir, ConfigTableDir = configDir });
+            EditorSettingsStore.Save(settings);
             return null;
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)

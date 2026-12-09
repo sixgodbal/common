@@ -16,40 +16,31 @@ public static class EditorSettingsStore
     public static EditorSettings Load(out string warning)
     {
         warning = null;
-        EditorSettings settings;
         try
         {
             if (!File.Exists(FilePath))
             {
-                settings = new EditorSettings();
-                Save(settings);
-                return settings;
+                EditorSettings created = new EditorSettings();
+                Save(created);
+                return created;
             }
 
-            settings = JsonSerializer.Deserialize<EditorSettings>(File.ReadAllText(FilePath), Options) ?? new EditorSettings();
+            EditorSettings settings = JsonSerializer.Deserialize<EditorSettings>(File.ReadAllText(FilePath), Options) ?? new EditorSettings();
+            settings.Normalize();
+            return settings;
         }
         catch (JsonException e)
         {
             warning = "settings.json 格式错误，已使用默认配置: " + e.Message;
-            return new EditorSettings();
         }
-        catch (IOException e)
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
-            warning = "读取 settings.json 失败，已使用默认配置: " + e.Message;
-            return new EditorSettings();
+            warning = "读取或创建 settings.json 失败，已使用默认配置: " + e.Message;
         }
 
-        if (string.IsNullOrWhiteSpace(settings.UnityProjectDir))
-        {
-            settings.UnityProjectDir = EditorSettings.DefaultUnityProjectDir;
-        }
-
-        if (string.IsNullOrWhiteSpace(settings.ConfigTableDir))
-        {
-            settings.ConfigTableDir = EditorSettings.DefaultConfigTableDir;
-        }
-
-        return settings;
+        EditorSettings fallback = new EditorSettings();
+        fallback.Normalize();
+        return fallback;
     }
 
     public static void Save(EditorSettings settings)
