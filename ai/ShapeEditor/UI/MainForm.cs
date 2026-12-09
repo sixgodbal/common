@@ -1,0 +1,354 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+using ShapeEditor.Config;
+using ShapeEditor.Models;
+using ShapeEditor.Services;
+
+namespace ShapeEditor.UI;
+
+public partial class MainForm : Form
+{
+    private const int DefaultItemId = 200001;
+    private const int DefaultMarkId = 1;
+    private const int DefaultFlyId = 1001;
+    private const int DefaultGridSize = 8;
+    private const int DefaultCellSize = 64;
+    private const int DefaultPower = 1;
+    private const int MaxGridSize = 100;
+    private const string DefaultFileName = "shape_";
+
+    private AssetPaths paths;
+    private SpriteLookup sprites;
+    private Dictionary<string, string> shapeDescriptions = new Dictionary<string, string>();
+    private string startupWarning;
+
+    public MainForm()
+    {
+        InitializeComponent();
+        WireEvents();
+        EditorSettings settings = EditorSettingsStore.Load(out startupWarning);
+        txtUnityDir.Text = settings.UnityProjectDir;
+        txtConfigDir.Text = settings.ConfigTableDir;
+        grid.BrushProvider = BuildBrush;
+        ApplyDefaults();
+        ReloadAssets();
+    }
+
+    private void WireEvents()
+    {
+        btnBrowseUnity.Click += (_, _) => BrowseFolder(txtUnityDir);
+        btnBrowseConfig.Click += (_, _) => BrowseFolder(txtConfigDir);
+        btnReload.Click += (_, _) => ReloadAssets();
+        lstFiles.SelectedIndexChanged += (_, _) => OnFileSelected();
+        lstFiles.DoubleClick += (_, _) => ImportShape();
+        btnImport.Click += (_, _) => ImportShape();
+        btnExport.Click += (_, _) => ExportShape();
+        btnClear.Click += (_, _) => ClearGrid();
+        btnConfirm.Click += (_, _) => ApplyGridSize();
+        trackDelay.Scroll += (_, _) => numDelay.Value = trackDelay.Value;
+        numDelay.ValueChanged += (_, _) => trackDelay.Value = (int)numDelay.Value;
+        trackPower.Scroll += (_, _) => numPower.Value = trackPower.Value;
+        numPower.ValueChanged += (_, _) => trackPower.Value = (int)numPower.Value;
+        trackScale.Scroll += (_, _) => SetCellSize(trackScale.Value);
+        lstShapeType.SelectedIndexChanged += (_, _) => RefreshSelectionLabels();
+        lstMark.SelectedIndexChanged += (_, _) =>
+        {
+            RefreshSelectionLabels();
+            RefreshMarkPreview();
+        };
+        lstFly.SelectedIndexChanged += (_, _) => RefreshSelectionLabels();
+    }
+
+    private void ApplyDefaults()
+    {
+        txtFileName.Text = DefaultFileName;
+        txtItemId.Text = DefaultItemId.ToString();
+        txtCenterX.Text = string.Empty;
+        txtCenterY.Text = string.Empty;
+        numRows.Value = DefaultGridSize;
+        numCols.Value = DefaultGridSize;
+        numDelay.Value = 0;
+        numPower.Value = DefaultPower;
+        SetCellSize(DefaultCellSize);
+        ApplyGridSize();
+    }
+
+    private void BrowseFolder(TextBox target)
+    {
+        using FolderBrowserDialog dialog = new FolderBrowserDialog
+        {
+            SelectedPath = target.Text,
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        target.Text = dialog.SelectedPath;
+        ReloadAssets();
+    }
+
+    private void ReloadAssets()
+    {
+        string unityDir = txtUnityDir.Text.Trim();
+        string configDir = txtConfigDir.Text.Trim();
+        if (unityDir.Length == 0 || configDir.Length == 0)
+        {
+            SetStatus("请填写 Unity 工程目录和配置表目录");
+            return;
+        }
+
+        string saveWarning = SaveSettings(unityDir, configDir);
+        paths = new AssetPaths(new EditorSettings { UnityProjectDir = unityDir, ConfigTableDir = configDir });
+        sprites = new SpriteLookup(paths);
+        grid.Sprites = sprites;
+
+        FillShapeTypes();
+        FillMarks();
+        string flyWarning = FillFlies();
+        shapeDescriptions = ShapeDescriptionLoader.Load(paths.ShapeConfigXlsx, out string descriptionWarning);
+        RefreshFileList(null);
+        RefreshSelectionLabels();
+        RefreshMarkPreview();
+
+        string assetWarning = Directory.Exists(paths.AssetRoot) ? null : "Unity 工程目录下没有 Assets 文件夹";
+        string warning = startupWarning ?? saveWarning ?? assetWarning ?? flyWarning ?? descriptionWarning;
+        startupWarning = null;
+        SetStatus(warning ?? "已读取 Unity 工程: " + paths.UnityProjectDir);
+    }
+
+    private static string SaveSettings(string unityDir, string configDir)
+    {
+        try
+        {
+            EditorSettingsStore.Save(new EditorSettings { UnityProjectDir = unityDir, ConfigTableDir = configDir });
+            return null;
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+        {
+            return "保存 settings.json 失败: " + e.Message;
+        }
+    }
+
+    private void FillShapeTypes()
+    {
+        lstShapeType.BeginUpdate();
+        lstShapeType.Items.Clear();
+        lstShapeType.Items.AddRange(Enum.GetValues<ShapeType>().Cast<object>().ToArray());
+        lstShapeType.EndUpdate();
+        SelectItem<ShapeType>(lstShapeType, value => value == ShapeType.None);
+    }
+
+    private void FillMarks()
+    {
+        List<MarkOption> marks = MarkOptionLoader.Load(paths.MarkDir);
+        lstMark.BeginUpdate();
+        lstMark.Items.Clear();
+        lstMark.Items.AddRange(marks.Cast<object>().ToArray());
+        lstMark.EndUpdate();
+        SelectItem<MarkOption>(lstMark, mark => mark.MarkId == DefaultMarkId);
+    }
+
+    private string FillFlies()
+    {
+        List<FlyOption> flies = FlyOptionLoader.Load(paths.FlyItemXlsx, out string warning);
+        lstFly.BeginUpdate();
+        lstFly.Items.Clear();
+        lstFly.Items.AddRange(flies.Cast<object>().ToArray());
+        lstFly.EndUpdate();
+        SelectItem<FlyOption>(lstFly, fly => fly.Id == DefaultFlyId);
+        return warning;
+    }
+
+    private static void SelectItem<T>(ListBox list, Func<T, bool> match)
+    {
+        for (int i = 0; i < list.Items.Count; i++)
+        {
+            if (list.Items[i] is T item && match(item))
+            {
+                list.SelectedIndex = i;
+                return;
+            }
+        }
+
+        if (list.Items.Count > 0)
+        {
+            list.SelectedIndex = 0;
+        }
+    }
+
+    private void RefreshFileList(string select)
+    {
+        List<ShapeFileEntry> entries = ShapeFileService.ListNames(paths.ShapeDir)
+            .Select(name => new ShapeFileEntry
+            {
+                Name = name,
+                Description = shapeDescriptions.TryGetValue(name, out string description) ? description : null,
+            })
+            .ToList();
+
+        lstFiles.BeginUpdate();
+        lstFiles.Items.Clear();
+        lstFiles.Items.AddRange(entries.Cast<object>().ToArray());
+        lstFiles.HorizontalExtent = entries.Count == 0 ? 0 : entries.Max(entry => TextRenderer.MeasureText(entry.ToString(), lstFiles.Font).Width);
+        lstFiles.EndUpdate();
+        lstFiles.ClearSelected();
+
+        ShapeFileEntry selected = select == null ? null : entries.FirstOrDefault(entry => entry.Name == select);
+        if (selected != null)
+        {
+            lstFiles.SelectedItem = selected;
+        }
+    }
+
+    private void OnFileSelected()
+    {
+        if (lstFiles.SelectedItem is ShapeFileEntry entry)
+        {
+            txtFileName.Text = entry.Name;
+        }
+    }
+
+    private void ImportShape()
+    {
+        string name = GetFileName();
+        if (name == null)
+        {
+            return;
+        }
+
+        if (!File.Exists(ShapeFileService.GetFilePath(paths.ShapeDir, name)))
+        {
+            SetStatus("文件不存在: " + name + ".bytes");
+            return;
+        }
+
+        try
+        {
+            ShapeInfo info = ShapeFileService.Load(paths.ShapeDir, name);
+            (int cols, int rows) = ShapeInfoMapper.GetGridSize(info);
+            cols = ClampGridSize(cols);
+            rows = ClampGridSize(rows);
+            numCols.Value = cols;
+            numRows.Value = rows;
+            txtCenterX.Text = info.center_x.ToString();
+            txtCenterY.Text = info.center_y.ToString();
+
+            grid.SetGridSize(cols, rows);
+            grid.ClearCells();
+            ShapeInfoMapper.ApplyShapeInfo(info, grid.Cells);
+            grid.Invalidate();
+            SetStatus($"已导入 {name}.bytes，共 {info.list.Count} 个元素");
+        }
+        catch (Exception ex)
+        {
+            ShowError("导入失败", ex);
+        }
+    }
+
+    private void ExportShape()
+    {
+        string name = GetFileName();
+        if (name == null)
+        {
+            return;
+        }
+
+        try
+        {
+            ShapeInfo info = ShapeInfoMapper.ToShapeInfo(grid.Cells, ParseInt(txtCenterX.Text, 0), ParseInt(txtCenterY.Text, 0));
+            ShapeFileService.Save(paths.ShapeDir, name, info);
+            RefreshFileList(name);
+            SetStatus($"已导出 {name}.bytes，共 {info.list.Count} 个元素");
+        }
+        catch (Exception ex)
+        {
+            ShowError("导出失败", ex);
+        }
+    }
+
+    private void ClearGrid()
+    {
+        grid.ClearCells();
+        SetStatus("已清空格子");
+    }
+
+    private void ApplyGridSize()
+    {
+        int cols = ClampGridSize((int)numCols.Value);
+        int rows = ClampGridSize((int)numRows.Value);
+        grid.SetGridSize(cols, rows);
+        SetStatus($"格子大小: {cols} 列 x {rows} 行");
+    }
+
+    private void SetCellSize(int size)
+    {
+        int value = Math.Clamp(size, trackScale.Minimum, trackScale.Maximum);
+        trackScale.Value = value;
+        lblScaleValue.Text = value.ToString();
+        grid.CellSize = value;
+    }
+
+    private ShapeCell BuildBrush()
+    {
+        return new ShapeCell
+        {
+            Delay = (int)numDelay.Value,
+            ShapeType = lstShapeType.SelectedItem is ShapeType shapeType ? shapeType : ShapeType.None,
+            MarkId = lstMark.SelectedItem is MarkOption mark ? mark.MarkId : DefaultMarkId,
+            ItemId = ParseInt(txtItemId.Text, DefaultItemId),
+            FlyId = lstFly.SelectedItem is FlyOption fly ? fly.Id : DefaultFlyId,
+            Power = (int)numPower.Value,
+        };
+    }
+
+    private void RefreshSelectionLabels()
+    {
+        lblShapeCurrent.Text = "当前: " + (lstShapeType.SelectedItem is ShapeType shapeType ? shapeType.ToString() : ShapeType.None.ToString());
+        lblMarkCurrent.Text = "当前: " + (lstMark.SelectedItem is MarkOption mark ? mark.Name : DefaultMarkId.ToString());
+        lblFlyCurrent.Text = "当前: " + (lstFly.SelectedItem is FlyOption fly ? fly.ToString() : DefaultFlyId.ToString());
+    }
+
+    private void RefreshMarkPreview()
+    {
+        MarkOption mark = lstMark.SelectedItem as MarkOption;
+        lblMarkTitle.Text = mark == null ? "预警预览" : "预警预览: " + mark.Name;
+        picMarkPreview.Image = mark == null ? null : sprites?.GetMark(mark.MarkId)?.Image;
+    }
+
+    private string GetFileName()
+    {
+        string name = txtFileName.Text.Trim();
+        if (name.Length == 0 || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        {
+            SetStatus("文件名无效");
+            return null;
+        }
+
+        return name;
+    }
+
+    private static int ClampGridSize(int value)
+    {
+        return Math.Clamp(value, 1, MaxGridSize);
+    }
+
+    private static int ParseInt(string text, int fallback)
+    {
+        return int.TryParse(text, out int value) ? value : fallback;
+    }
+
+    private void SetStatus(string text)
+    {
+        lblStatus.Text = text;
+    }
+
+    private void ShowError(string title, Exception ex)
+    {
+        SetStatus(title + ": " + ex.Message);
+        MessageBox.Show(this, ex.Message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+}

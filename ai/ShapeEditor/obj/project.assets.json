@@ -1,0 +1,143 @@
+{
+  "version": 3,
+  "targets": {
+    "net9.0-windows7.0": {
+      "System.Runtime.Serialization.Formatters/9.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/System.Runtime.Serialization.Formatters.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/System.Runtime.Serialization.Formatters.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Assembly-CSharp/0.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/Assembly-CSharp.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Assembly-CSharp.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "System.Runtime.Serialization.Formatters/9.0.0": {
+      "sha512": "0W36/lajD3CM4QNaFydAz9clH+bHulOsAU2Zo0lblzfxwW0xXNolUc9BQCCaIk98ISZle+YVyjbjX29fe4CLmA==",
+      "type": "package",
+      "path": "system.runtime.serialization.formatters/9.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "lib/net8.0/System.Runtime.Serialization.Formatters.dll",
+        "lib/net8.0/System.Runtime.Serialization.Formatters.xml",
+        "system.runtime.serialization.formatters.9.0.0.nupkg.sha512",
+        "system.runtime.serialization.formatters.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Assembly-CSharp/0.0.0": {
+      "type": "project",
+      "path": "ShapeData/ShapeData.csproj",
+      "msbuildProject": "ShapeData/ShapeData.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net9.0-windows7.0": [
+      "Assembly-CSharp >= 0.0.0",
+      "System.Runtime.Serialization.Formatters >= 9.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\elex\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
+      "projectName": "ShapeEditor",
+      "projectPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
+      "packagesPath": "C:\\Users\\elex\\.nuget\\packages\\",
+      "outputPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\obj\\",
+      "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
+      "configFilePaths": [
+        "C:\\Users\\elex\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+      ],
+      "originalTargetFrameworks": [
+        "net9.0-windows"
+      ],
+      "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net9.0-windows7.0": {
+          "targetAlias": "net9.0-windows",
+          "projectReferences": {
+            "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj": {
+              "projectPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.200"
+    },
+    "frameworks": {
+      "net9.0-windows7.0": {
+        "targetAlias": "net9.0-windows",
+        "dependencies": {
+          "System.Runtime.Serialization.Formatters": {
+            "target": "Package",
+            "version": "[9.0.0, )"
+          }
+        },
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          },
+          "Microsoft.WindowsDesktop.App.WindowsForms": {
+            "privateAssets": "none"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}
