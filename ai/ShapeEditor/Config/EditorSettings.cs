@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ShapeEditor.Models;
 
 namespace ShapeEditor.Config;
 
@@ -10,6 +11,18 @@ public sealed class EditorSettings
     public List<string> UnityProjectDirs { get; set; } = new List<string>();
 
     public List<string> ConfigTableDirs { get; set; } = new List<string>();
+
+    /// 窗口背景颜色，格式为 #RRGGBB。为空时使用系统默认颜色。
+    public string BackgroundColor { get; set; }
+
+    /// 阵型格子画布的背景颜色，格式为 #RRGGBB。为空时使用默认深色。
+    public string ShapeBackgroundColor { get; set; }
+
+    /// 探险每局获得经验。为空时使用默认值。
+    public int? PerGameExp { get; set; }
+
+    /// 连击倍率规则。为空时使用默认规则。
+    public List<ComboRule> ComboRules { get; set; }
 
     public void PreferUnityProjectDir(string dir)
     {

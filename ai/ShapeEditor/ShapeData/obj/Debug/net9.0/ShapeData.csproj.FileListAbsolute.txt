@@ -21,3 +21,6 @@ D:\ai\git_tools\common\ai\ShapeEditor\ShapeData\obj\Debug\net9.0\Assembly-CSharp
 D:\ai\git_tools\common\ai\ShapeEditor\ShapeData\obj\Debug\net9.0\refint\Assembly-CSharp.dll
 D:\ai\git_tools\common\ai\ShapeEditor\ShapeData\obj\Debug\net9.0\Assembly-CSharp.pdb
 D:\ai\git_tools\common\ai\ShapeEditor\ShapeData\obj\Debug\net9.0\ref\Assembly-CSharp.dll
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\Assembly-CSharp.deps.json
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\Assembly-CSharp.dll
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\Assembly-CSharp.pdb

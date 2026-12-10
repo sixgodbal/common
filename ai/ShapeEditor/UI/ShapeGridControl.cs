@@ -53,6 +53,12 @@ public sealed class ShapeGridControl : ScrollableControl
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Func<ShapeCell> BrushProvider { get; set; }
 
+    /// 只读时不能绘制，悬停的格子只显示边框，并通过 CellHovered 通知外部（x、y 为 -1 表示不在格子上）。
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool ReadOnly { get; set; }
+
+    public event Action<int, int> CellHovered;
+
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public int CellSize
     {
@@ -110,10 +116,14 @@ public sealed class ShapeGridControl : ScrollableControl
             }
         }
 
-        if (hoverX >= 0 && BrushProvider != null)
+        if (hoverX >= 0 && (BrushProvider != null || ReadOnly))
         {
             Rectangle rect = CellRect(hoverX, hoverY);
-            DrawCell(g, rect, BrushProvider(), font);
+            if (!ReadOnly)
+            {
+                DrawCell(g, rect, BrushProvider(), font);
+            }
+
             using Pen pen = new Pen(HoverColor, 2f);
             g.DrawRectangle(pen, rect);
         }
@@ -122,7 +132,7 @@ public sealed class ShapeGridControl : ScrollableControl
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);
-        if (e.Button != MouseButtons.Left || !TryGetCell(e.Location, out int x, out int y))
+        if (ReadOnly || e.Button != MouseButtons.Left || !TryGetCell(e.Location, out int x, out int y))
         {
             return;
         }
@@ -146,6 +156,7 @@ public sealed class ShapeGridControl : ScrollableControl
             hoverX = x;
             hoverY = y;
             Invalidate();
+            CellHovered?.Invoke(x, y);
         }
 
         if (painting && hit && (x != lastPaintX || y != lastPaintY))
@@ -170,6 +181,7 @@ public sealed class ShapeGridControl : ScrollableControl
         hoverY = -1;
         painting = false;
         Invalidate();
+        CellHovered?.Invoke(-1, -1);
     }
 
     private void PaintCell(int x, int y)

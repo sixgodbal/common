@@ -38,3 +38,9 @@ D:\ai\git_tools\common\ai\ShapeEditor\obj\Debug\net9.0-windows\ShapeEditor.pdb
 D:\ai\git_tools\common\ai\ShapeEditor\obj\Debug\net9.0-windows\ShapeEditor.genruntimeconfig.cache
 D:\ai\git_tools\common\ai\ShapeEditor\obj\Debug\net9.0-windows\ref\ShapeEditor.dll
 D:\ai\git_tools\common\ai\ShapeEditor\bin\Debug\net9.0-windows\Config.txt
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\Config.txt
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.exe
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.deps.json
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.runtimeconfig.json
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.dll
+C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.pdb

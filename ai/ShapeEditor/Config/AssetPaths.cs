@@ -29,6 +29,14 @@ public sealed class AssetPaths
 
     public string ShapeConfigXlsx => Under(ConfigTableDir, "Battle", "Shape.xlsx");
 
+    public string BossXlsx => Under(ConfigTableDir, "Boss.xlsx");
+
+    public string SkillXlsx => Under(ConfigTableDir, "Skill.xlsx");
+
+    public string BuffXlsx => Under(ConfigTableDir, "Buff.xlsx");
+
+    public string UserExploreXlsx => Under(ConfigTableDir, "UserExplore.xlsx");
+
     public string MarkPrefabPath(int markId)
     {
         string name = markId == 0 ? "mark" : "mark_" + markId;

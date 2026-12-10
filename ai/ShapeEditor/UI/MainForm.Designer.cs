@@ -37,6 +37,21 @@ public partial class MainForm
     private Label lblFlyCurrent;
     private ShapeGridControl grid;
     private ToolStripStatusLabel lblStatus;
+    private TabControl tabMain;
+    private TabPage tabMonster;
+    private TabPage tabShape;
+    private TabPage tabSkill;
+    private MonsterPanel monsterPanel;
+    private SkillPanel skillPanel;
+    private MenuStrip menuStrip;
+    private ToolStripMenuItem menuSettings;
+    private ToolStripMenuItem menuSettingsItem;
+    private TabPage tabNumeric;
+    private TabControl numericTabs;
+    private TabPage tabExplore;
+    private TabPage tabMapDrop;
+    private ExploreGrowthPanel explorePanel;
+    private Label lblMapDrop;
 
     private void InitializeComponent()
     {
@@ -72,6 +87,21 @@ public partial class MainForm
         this.lblFlyCurrent = new Label();
         this.grid = new ShapeGridControl();
         this.lblStatus = new ToolStripStatusLabel();
+        this.tabMain = new TabControl();
+        this.tabMonster = new TabPage("怪物");
+        this.tabSkill = new TabPage("技能池");
+        this.tabShape = new TabPage("阵型");
+        this.monsterPanel = new MonsterPanel();
+        this.skillPanel = new SkillPanel();
+        this.menuStrip = new MenuStrip();
+        this.menuSettings = new ToolStripMenuItem("设置");
+        this.menuSettingsItem = new ToolStripMenuItem("设置...");
+        this.tabNumeric = new TabPage("数值");
+        this.numericTabs = new TabControl();
+        this.tabExplore = new TabPage("探险成长");
+        this.tabMapDrop = new TabPage("地图掉落");
+        this.explorePanel = new ExploreGrowthPanel();
+        this.lblMapDrop = new Label { Text = "地图掉落（暂无内容）", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
         StatusStrip statusStrip = new StatusStrip();
         Panel panelLeft = new Panel();
         Panel panelRight = new Panel();
@@ -184,9 +214,31 @@ public partial class MainForm
         this.StartPosition = FormStartPosition.CenterScreen;
         this.ClientSize = new Size(1280, 820);
         this.MinimumSize = new Size(1000, 640);
-        this.Controls.Add(this.grid);
-        this.Controls.Add(panelRight);
-        this.Controls.Add(panelLeft);
+        this.tabMain.Dock = DockStyle.Fill;
+        this.numericTabs.Dock = DockStyle.Fill;
+        this.numericTabs.TabPages.Add(this.tabExplore);
+        this.numericTabs.TabPages.Add(this.tabMapDrop);
+        this.explorePanel.Dock = DockStyle.Fill;
+        this.tabExplore.Controls.Add(this.explorePanel);
+        this.tabMapDrop.Controls.Add(this.lblMapDrop);
+        this.tabNumeric.Controls.Add(this.numericTabs);
+        this.tabMain.TabPages.Add(this.tabMonster);
+        this.tabMain.TabPages.Add(this.tabSkill);
+        this.tabMain.TabPages.Add(this.tabNumeric);
+        this.tabMain.TabPages.Add(this.tabShape);
+        this.monsterPanel.Dock = DockStyle.Fill;
+        this.tabMonster.Controls.Add(this.monsterPanel);
+        this.skillPanel.Dock = DockStyle.Fill;
+        this.tabSkill.Controls.Add(this.skillPanel);
+        this.tabShape.Controls.Add(this.grid);
+        this.tabShape.Controls.Add(panelRight);
+        this.tabShape.Controls.Add(panelLeft);
+        this.menuSettings.DropDownItems.Add(this.menuSettingsItem);
+        this.menuStrip.Items.Add(this.menuSettings);
+        this.menuStrip.Dock = DockStyle.Top;
+        this.MainMenuStrip = this.menuStrip;
+        this.Controls.Add(this.tabMain);
+        this.Controls.Add(this.menuStrip);
         this.Controls.Add(statusStrip);
     }
 

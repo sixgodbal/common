@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShapeEditor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ea3cd3a448780cd1c55a252a41a06d8fe335a2dc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+435bea927c98b6d25a5f3385dd18d065485b5e61")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShapeEditor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShapeEditor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

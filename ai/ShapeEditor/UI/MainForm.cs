@@ -35,14 +35,20 @@ public partial class MainForm : Form
         txtConfigDir.Text = settings.ConfigTableDirs.FirstOrDefault() ?? string.Empty;
         grid.BrushProvider = BuildBrush;
         ApplyDefaults();
+        ApplyBackground();
         ReloadAssets();
     }
 
     private void WireEvents()
     {
+        menuSettingsItem.Click += (_, _) => OpenSettings();
         btnBrowseUnity.Click += (_, _) => BrowseFolder(txtUnityDir);
         btnBrowseConfig.Click += (_, _) => BrowseFolder(txtConfigDir);
         btnReload.Click += (_, _) => ReloadAssets();
+        monsterPanel.RefreshRequested += (_, _) => ReloadAssets();
+        skillPanel.RefreshRequested += (_, _) => ReloadAssets();
+        explorePanel.RefreshRequested += (_, _) => ReloadAssets();
+        explorePanel.SaveRequested += (_, _) => SaveExploreSettings();
         lstFiles.SelectedIndexChanged += (_, _) => OnFileSelected();
         lstFiles.DoubleClick += (_, _) => ImportShape();
         btnImport.Click += (_, _) => ImportShape();
@@ -75,6 +81,41 @@ public partial class MainForm : Form
         numPower.Value = DefaultPower;
         SetCellSize(DefaultCellSize);
         ApplyGridSize();
+    }
+
+    private void OpenSettings()
+    {
+        using SettingsForm dialog = new SettingsForm(settings.BackgroundColor, settings.ShapeBackgroundColor);
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        settings.BackgroundColor = dialog.BackgroundText;
+        settings.ShapeBackgroundColor = dialog.ShapeBackgroundText;
+        ApplyBackground();
+        SetStatus(SaveSettings(settings) ?? "设置已保存");
+    }
+
+    private void SaveExploreSettings()
+    {
+        if (!explorePanel.TryGetSettings(out int perGameExp, out List<ComboRule> rules, out string error))
+        {
+            SetStatus(error);
+            return;
+        }
+
+        settings.PerGameExp = perGameExp;
+        settings.ComboRules = rules;
+        SetStatus(SaveSettings(settings) ?? "数值设置已保存");
+    }
+
+    private void ApplyBackground()
+    {
+        BackgroundTheme.Apply(
+            this,
+            BackgroundTheme.Parse(settings.BackgroundColor) ?? BackgroundTheme.Default,
+            BackgroundTheme.Parse(settings.ShapeBackgroundColor) ?? BackgroundTheme.DefaultShape);
     }
 
     private void BrowseFolder(TextBox target)
@@ -126,6 +167,10 @@ public partial class MainForm : Form
         paths = new AssetPaths(unityDir, configDir);
         sprites = new SpriteLookup(paths);
         grid.Sprites = sprites;
+        MonsterData monsterData = LoadMonsterData(paths, warnings);
+        monsterPanel.Bind(paths, sprites, monsterData);
+        skillPanel.Bind(paths, sprites, monsterData);
+        AddWarning(warnings, explorePanel.Bind(paths, settings));
 
         FillShapeTypes();
         FillMarks();
@@ -164,6 +209,24 @@ public partial class MainForm : Form
         }
 
         return changed;
+    }
+
+    private static MonsterData LoadMonsterData(AssetPaths paths, List<string> warnings)
+    {
+        if (!Directory.Exists(paths.ConfigTableDir))
+        {
+            return null;
+        }
+
+        try
+        {
+            return MonsterDataLoader.Load(paths);
+        }
+        catch (Exception ex)
+        {
+            warnings.Add("读取配置表失败: " + ex.Message);
+            return null;
+        }
     }
 
     private static string Describe(List<string> dirs)

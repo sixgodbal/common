@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
+using ShapeEditor.Models;
 
 namespace ShapeEditor.Config;
 
@@ -11,6 +13,12 @@ public static class EditorSettingsStore
     private const string FileName = "Config.txt";
     private const string UnityProjectSection = "UnityProjectDirs";
     private const string ConfigTableSection = "ConfigTableDirs";
+    private const string AppearanceSection = "Appearance";
+    private const string BackgroundKey = "BackgroundColor";
+    private const string ShapeBackgroundKey = "ShapeBackgroundColor";
+    private const string ExploreSection = "Explore";
+    private const string PerGameExpKey = "PerGameExp";
+    private const string ComboRulesSection = "ComboRules";
 
     private const string Template =
         "# 阵型编辑器目录配置\r\n" +
@@ -51,6 +59,30 @@ public static class EditorSettingsStore
         AppendLines(text, settings.UnityProjectDirs);
         text.Append("\r\n[" + ConfigTableSection + "]\r\n");
         AppendLines(text, settings.ConfigTableDirs);
+
+        if (!string.IsNullOrEmpty(settings.BackgroundColor) || !string.IsNullOrEmpty(settings.ShapeBackgroundColor))
+        {
+            text.Append("\r\n[" + AppearanceSection + "]\r\n");
+            AppendValue(text, BackgroundKey, settings.BackgroundColor);
+            AppendValue(text, ShapeBackgroundKey, settings.ShapeBackgroundColor);
+        }
+
+        if (settings.PerGameExp.HasValue)
+        {
+            text.Append("\r\n[" + ExploreSection + "]\r\n");
+            AppendValue(text, PerGameExpKey, settings.PerGameExp.Value.ToString(CultureInfo.InvariantCulture));
+        }
+
+        if (settings.ComboRules != null)
+        {
+            text.Append("\r\n[" + ComboRulesSection + "]\r\n");
+            foreach (ComboRule rule in settings.ComboRules)
+            {
+                text.Append(rule.MinCombo.ToString(CultureInfo.InvariantCulture) + "="
+                    + rule.Multiplier.ToString(CultureInfo.InvariantCulture) + "\r\n");
+            }
+        }
+
         File.WriteAllText(FilePath, text.ToString(), Encoding.UTF8);
     }
 
@@ -73,6 +105,7 @@ public static class EditorSettingsStore
     {
         EditorSettings settings = new EditorSettings();
         List<string> current = null;
+        string section = null;
         List<string> unknownSections = new List<string>();
 
         foreach (string raw in lines)
@@ -85,27 +118,107 @@ public static class EditorSettingsStore
 
             if (line[0] == '[' && line[^1] == ']')
             {
-                string name = line.Substring(1, line.Length - 2).Trim();
-                current = name switch
+                section = line.Substring(1, line.Length - 2).Trim();
+                current = section switch
                 {
                     UnityProjectSection => settings.UnityProjectDirs,
                     ConfigTableSection => settings.ConfigTableDirs,
                     _ => null,
                 };
-                if (current == null)
+                switch (section)
                 {
-                    unknownSections.Add(name);
+                    case ComboRulesSection:
+                        settings.ComboRules ??= new List<ComboRule>();
+                        break;
+                    case AppearanceSection:
+                    case ExploreSection:
+                        break;
+                    default:
+                        if (current == null)
+                        {
+                            unknownSections.Add(section);
+                        }
+
+                        break;
                 }
 
                 continue;
             }
 
-            current?.Add(line);
+            switch (section)
+            {
+                case AppearanceSection:
+                    ParseAppearance(line, settings);
+                    break;
+                case ExploreSection:
+                    ParseExplore(line, settings);
+                    break;
+                case ComboRulesSection:
+                    ParseComboRule(line, settings);
+                    break;
+                default:
+                    current?.Add(line);
+                    break;
+            }
         }
 
         settings.Normalize();
         warning = unknownSections.Count > 0 ? "Config.txt 中有未识别的段: " + string.Join(", ", unknownSections) : null;
         return settings;
+    }
+
+    private static bool TrySplitKeyValue(string line, out string key, out string value)
+    {
+        int index = line.IndexOf('=');
+        key = index > 0 ? line.Substring(0, index).Trim() : null;
+        value = index > 0 ? line.Substring(index + 1).Trim() : null;
+        return index > 0;
+    }
+
+    private static void ParseAppearance(string line, EditorSettings settings)
+    {
+        if (!TrySplitKeyValue(line, out string key, out string value))
+        {
+            return;
+        }
+
+        switch (key)
+        {
+            case BackgroundKey:
+                settings.BackgroundColor = value;
+                break;
+            case ShapeBackgroundKey:
+                settings.ShapeBackgroundColor = value;
+                break;
+        }
+    }
+
+    private static void ParseExplore(string line, EditorSettings settings)
+    {
+        if (TrySplitKeyValue(line, out string key, out string value)
+            && key == PerGameExpKey
+            && int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int perGameExp))
+        {
+            settings.PerGameExp = perGameExp;
+        }
+    }
+
+    private static void ParseComboRule(string line, EditorSettings settings)
+    {
+        if (TrySplitKeyValue(line, out string key, out string value)
+            && int.TryParse(key, NumberStyles.Integer, CultureInfo.InvariantCulture, out int minCombo)
+            && double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double multiplier))
+        {
+            settings.ComboRules.Add(new ComboRule(minCombo, multiplier));
+        }
+    }
+
+    private static void AppendValue(StringBuilder text, string key, string value)
+    {
+        if (!string.IsNullOrEmpty(value))
+        {
+            text.Append(key + "=" + value + "\r\n");
+        }
     }
 
     private static void AppendLines(StringBuilder text, List<string> dirs)
