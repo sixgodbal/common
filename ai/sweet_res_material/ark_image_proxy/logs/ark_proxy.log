@@ -131,3 +131,11 @@
 [2026-12-10T13:31:12.916Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
 [2026-12-10T13:31:56.272Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=592 dropped=n,images
 [2026-12-10T13:32:12.299Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-13T07:21:03.204Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=590 dropped=n,images
+[2026-12-13T07:21:03.243Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=624 dropped=n,images
+[2026-12-13T07:21:03.244Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=630 dropped=n,images
+[2026-12-13T07:21:03.245Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=686 dropped=n,images
+[2026-12-13T07:21:17.489Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-13T07:21:19.981Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-13T07:21:20.614Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-13T07:21:20.713Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1

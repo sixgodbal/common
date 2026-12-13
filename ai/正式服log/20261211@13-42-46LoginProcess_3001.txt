@@ -1,0 +1,55 @@
+[L]# 01:42:46-414  ThreadID:1 >> Args:3001
+[L]# 01:42:46-420  ThreadID:1 >> Launch LoginProcess==>ID:3001
+[L]# 01:42:46-996  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=1101, scopeType=1, openDays=2026-09-19#2026-11-23, fixedTaskCount=6, randomTaskCount=42, activeRewardCount=5
+[L]# 01:42:46-996  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=1102, scopeType=1, openDays=2026-11-23#2099-12-31, fixedTaskCount=6, randomTaskCount=40, activeRewardCount=5
+[L]# 01:42:46-998  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=2101, scopeType=2, openDays=2026-09-19#2026-11-23, fixedTaskCount=6, randomTaskCount=23, activeRewardCount=5
+[L]# 01:42:46-999  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=2102, scopeType=2, openDays=2026-11-23#2099-12-31, fixedTaskCount=6, randomTaskCount=23, activeRewardCount=5
+[L]# 01:42:47-005  ThreadID:1 >> [GameTaskConfigManager][Info] 配置加载完成：game_task_total=89, batch_total=4, active_reward_total=10, scope=1:task=48,batch=2,active_reward=5,current_batch=1102,compat_batch=1101; scope=2:task=29,batch=2,active_reward=5,current_batch=2102,compat_batch=2101
+[L]# 01:42:47-093  ThreadID:1 >> [Login] 是否测试服: False
+[L]# 01:42:47-140  ThreadID:1 >> Server Start Success: transport=TCP, ip=125.208.22.224, port=18881
+[L]# 01:42:47-147  ThreadID:1 >> Init BaseServer Network，ProcessType:ProcessTypeLogin->登录进程1, transport=Tcp
+[L]# 01:42:47-147  ThreadID:1 >> [NetGuard] enabled pid=3001 maxFrameBytes=262144 maxPerIp=8 maxPending=100
+[L]# 01:42:47-148  ThreadID:1 >> Client Start...
+[L]# 01:42:47-150  ThreadID:1 >> Init BaseClient Network，Connect TagetPid:1001, transport=Tcp...
+[L]# 01:42:47-152  ThreadID:8 >> [Token:1001] --> L2M Connected:True
+[L]# 01:42:47-163  ThreadID:1 >> 初始化区服配置完成。
+[L]# 01:42:47-168  ThreadID:1 >> [Match] MatchSys Init 完成：状态检查=10s，匹配轮询=10ms
+[L]# 01:42:47-168  ThreadID:1 >> [Match] MatchSys Awake 完成，已注册 CMDRequestMatch/CMDCancelMatch 处理器
+[L]# 01:42:47-274  ThreadID:1 >> RpcSvc Init Done.Listen In:127.0.0.1 19001
+[L]# 01:42:47-384  ThreadID:8 >> [Token:1001] Rcv Manage Cmd:FinProcessInfo.
+[L]# 01:42:47-386  ThreadID:8 >> [Token:1001] Rcv Manage Cmd:NtfLogin2data.
+[L]# 01:42:47-412  ThreadID:1 >> Client Start...
+[L]# 01:42:47-413  ThreadID:1 >> Init BaseClient Network，Connect TagetPid:2001, transport=Tcp...
+[L]# 01:42:47-414  ThreadID:13 >> [Token:2001] --> L2D Connected:True
+[W]# 01:42:47-720  ThreadID:1 >> Acct:wazcc001 is logining.
+[W]# 01:43:47-143  ThreadID:16 >> [NetGuard] active=27/1000 pending=18 capacity=normal accepted=28 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[W]# 01:44:47-152  ThreadID:17 >> [NetGuard] active=27/1000 pending=17 capacity=normal accepted=17 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=17 topIps=116.16.244.26:r0/v1,175.44.166.160:r0/v1,113.80.1.189:r0/v1,111.32.118.81:r0/v1,139.200.102.118:r0/v1,218.23.45.75:r0/v1,183.214.224.122:r0/v1,112.52.74.205:r0/v1,117.172.231.171:r0/v1,120.235.234.243:r0/v1
+[L]# 01:45:46-818  ThreadID:8 >> GetOnlineNum platform summary => total:14, dist:[1:14]
+[L]# 01:45:46-818  ThreadID:8 >> [RPC] GetOnlineNum done total=14
+[W]# 01:45:47-148  ThreadID:20 >> [NetGuard] active=29/1000 pending=15 capacity=normal accepted=19 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=17 topIps=116.16.244.26:r0/v1,175.44.166.160:r0/v1,113.80.1.189:r0/v1,111.32.118.81:r0/v1,139.200.102.118:r0/v1,218.23.45.75:r0/v1,183.214.224.122:r0/v1,112.52.74.205:r0/v1,117.172.231.171:r0/v1,120.235.234.243:r0/v1
+[W]# 01:46:47-148  ThreadID:19 >> [NetGuard] active=29/1000 pending=15 capacity=normal accepted=15 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=15 topIps=116.16.244.26:r0/v1,175.44.166.160:r0/v1,113.80.1.189:r0/v1,111.32.118.81:r0/v1,139.200.102.118:r0/v1,218.23.45.75:r0/v1,183.214.224.122:r0/v1,112.52.74.205:r0/v1,117.172.231.171:r0/v1,120.235.234.243:r0/v1
+[W]# 01:47:47-141  ThreadID:19 >> [NetGuard] active=29/1000 pending=14 capacity=normal accepted=15 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=14 topIps=116.16.244.26:r0/v1,175.44.166.160:r0/v1,113.80.1.189:r0/v1,111.32.118.81:r0/v1,139.200.102.118:r0/v1,218.23.45.75:r0/v1,183.214.224.122:r0/v1,112.52.74.205:r0/v1,117.172.231.171:r0/v1,120.235.234.243:r0/v1
+[W]# 01:48:47-148  ThreadID:8 >> [NetGuard] active=29/1000 pending=13 capacity=normal accepted=13 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=13,UnauthorizedCommand=2 topIps=120.235.234.243:r0/v3,116.16.244.26:r0/v1,175.44.166.160:r0/v1,113.80.1.189:r0/v1,111.32.118.81:r0/v1,139.200.102.118:r0/v1,218.23.45.75:r0/v1,183.214.224.122:r0/v1,112.52.74.205:r0/v1,117.172.231.171:r0/v1
+[W]# 01:49:47-147  ThreadID:3 >> [NetGuard] active=16/1000 pending=0 capacity=normal accepted=0 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=116.16.244.26:r0/v1,175.44.166.160:r0/v1,113.80.1.189:r0/v1,111.32.118.81:r0/v1,139.200.102.118:r0/v1,218.23.45.75:r0/v1,183.214.224.122:r0/v1,112.52.74.205:r0/v1,117.172.231.171:r0/v1,58.209.110.136:r0/v1
+[W]# 01:50:14-814  ThreadID:1 >> tid:99 is not exist.
+[W]# 01:50:43-211  ThreadID:1 >> Acct:274875261 is already online.
+[L]# 01:50:43-262  ThreadID:15 >> [Token:985] => UnityClient DisConnected. remoteIp:221.238.139.110
+[W]# 01:50:47-150  ThreadID:16 >> [NetGuard] active=28/1000 pending=12 capacity=normal accepted=13 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[W]# 01:51:47-158  ThreadID:8 >> [NetGuard] active=28/1000 pending=12 capacity=normal accepted=12 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=116.16.244.26:r0/v1,175.44.166.160:r0/v1,113.80.1.189:r0/v1,111.32.118.81:r0/v1,139.200.102.118:r0/v1,218.23.45.75:r0/v1,183.214.224.122:r0/v1,112.52.74.205:r0/v1,117.172.231.171:r0/v1,58.209.110.136:r0/v1
+[W]# 01:52:21-177  ThreadID:20 >> tid:127 is not exist.
+[E]# 01:52:31-273  ThreadID:1 >> [Fatal] UnhandledException: System.NullReferenceException: Object reference not set to an instance of an object.
+   at LoginServer.NormalRoomStateLoad.LoadFail(Int32 tid) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\Endpoints\RoomSys\NormalRoom\NormalRoomStateLoad.cs:line 407
+   at PECommon.Timer.TickTimer.FinishTask(Int32 tid) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs:line 161
+   at PECommon.Timer.TickTimer.UpdateTask() in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs:line 127
+   at PECommon.ProcessLauncher`1..ctor(T server, Int32 defaultID, Boolean ignoreInput, String[] args) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\ProcessLauncher.cs:line 92
+   at Program.<Main>$(String[] args) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\LoginProcess.cs:line 11
+StackTrace:
+    D:\sixgod\gitproject\test\Code\SweetLibs\SweetUtils\SimpleLog\SimpleLog.cs::Void Error(System.Object, System.String, System.Object[]) Line:36
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\ProcessLauncher.cs::Void <.ctor>b__2_0(System.Object, System.UnhandledExceptionEventArgs) Line:33
+    ::Void DispatchEx(System.Runtime.StackFrameIterator ByRef, ExInfo ByRef) Line:0
+    ::Void RhThrowHwEx(UInt32, ExInfo ByRef) Line:0
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\Endpoints\RoomSys\NormalRoom\NormalRoomStateLoad.cs::Void LoadFail(Int32) Line:407
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs::Void FinishTask(Int32) Line:161
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs::Void UpdateTask() Line:127
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\ProcessLauncher.cs::Void .ctor(T, Int32, Boolean, System.String[]) Line:92
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\LoginProcess.cs::Void <Main>$(System.String[]) Line:11

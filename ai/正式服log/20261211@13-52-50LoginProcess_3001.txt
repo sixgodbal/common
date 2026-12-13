@@ -1,0 +1,763 @@
+[L]# 01:52:50-739  ThreadID:1 >> Args:3001
+[L]# 01:52:50-745  ThreadID:1 >> Launch LoginProcess==>ID:3001
+[L]# 01:52:51-312  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=1101, scopeType=1, openDays=2026-09-19#2026-11-23, fixedTaskCount=6, randomTaskCount=42, activeRewardCount=5
+[L]# 01:52:51-312  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=1102, scopeType=1, openDays=2026-11-23#2099-12-31, fixedTaskCount=6, randomTaskCount=40, activeRewardCount=5
+[L]# 01:52:51-314  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=2101, scopeType=2, openDays=2026-09-19#2026-11-23, fixedTaskCount=6, randomTaskCount=23, activeRewardCount=5
+[L]# 01:52:51-315  ThreadID:1 >> [GameTaskConfigManager][Info] 批次加载: batchId=2102, scopeType=2, openDays=2026-11-23#2099-12-31, fixedTaskCount=6, randomTaskCount=23, activeRewardCount=5
+[L]# 01:52:51-321  ThreadID:1 >> [GameTaskConfigManager][Info] 配置加载完成：game_task_total=89, batch_total=4, active_reward_total=10, scope=1:task=48,batch=2,active_reward=5,current_batch=1102,compat_batch=1101; scope=2:task=29,batch=2,active_reward=5,current_batch=2102,compat_batch=2101
+[L]# 01:52:51-417  ThreadID:1 >> [Login] 是否测试服: False
+[L]# 01:52:51-465  ThreadID:1 >> Server Start Success: transport=TCP, ip=125.208.22.224, port=18881
+[L]# 01:52:51-472  ThreadID:1 >> Init BaseServer Network，ProcessType:ProcessTypeLogin->登录进程1, transport=Tcp
+[L]# 01:52:51-473  ThreadID:1 >> [NetGuard] enabled pid=3001 maxFrameBytes=262144 maxPerIp=8 maxPending=100
+[L]# 01:52:51-474  ThreadID:1 >> Client Start...
+[L]# 01:52:51-475  ThreadID:1 >> Init BaseClient Network，Connect TagetPid:1001, transport=Tcp...
+[L]# 01:52:51-478  ThreadID:8 >> [Token:1001] --> L2M Connected:True
+[L]# 01:52:51-486  ThreadID:1 >> 初始化区服配置完成。
+[L]# 01:52:51-489  ThreadID:1 >> [Match] MatchSys Init 完成：状态检查=10s，匹配轮询=10ms
+[L]# 01:52:51-490  ThreadID:1 >> [Match] MatchSys Awake 完成，已注册 CMDRequestMatch/CMDCancelMatch 处理器
+[L]# 01:52:51-588  ThreadID:1 >> RpcSvc Init Done.Listen In:127.0.0.1 19001
+[L]# 01:52:51-729  ThreadID:8 >> [Token:1001] Rcv Manage Cmd:FinProcessInfo.
+[L]# 01:52:51-731  ThreadID:8 >> [Token:1001] Rcv Manage Cmd:NtfLogin2data.
+[L]# 01:52:51-758  ThreadID:1 >> Client Start...
+[L]# 01:52:51-759  ThreadID:1 >> Init BaseClient Network，Connect TagetPid:2001, transport=Tcp...
+[L]# 01:52:51-760  ThreadID:8 >> [Token:2001] --> L2D Connected:True
+[L]# 01:52:58-723  ThreadID:1 >> [Token:981] => UnityClient DisConnected. remoteIp:114.246.34.204
+[W]# 01:53:51-486  ThreadID:15 >> [NetGuard] active=26/1000 pending=16 capacity=normal accepted=28 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=UnauthorizedCommand=3 topIps=114.246.34.204:r0/v1,106.85.77.24:r0/v1,115.223.166.186:r0/v1
+[W]# 01:54:51-463  ThreadID:15 >> [NetGuard] active=25/1000 pending=14 capacity=normal accepted=15 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=16 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,175.44.166.160:r0/v1,139.200.102.118:r0/v1,1.80.82.228:r0/v1,36.143.218.25:r0/v1
+[L]# 01:55:46-885  ThreadID:17 >> GetOnlineNum platform summary => total:11, dist:[1:11]
+[L]# 01:55:46-886  ThreadID:17 >> [RPC] GetOnlineNum done total=11
+[W]# 01:55:51-467  ThreadID:15 >> [NetGuard] active=25/1000 pending=14 capacity=normal accepted=14 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=14 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,175.44.166.160:r0/v1,139.200.102.118:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1
+[W]# 01:56:51-475  ThreadID:17 >> [NetGuard] active=25/1000 pending=13 capacity=normal accepted=13 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=13 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,139.200.102.118:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1
+[W]# 01:57:51-463  ThreadID:17 >> [NetGuard] active=25/1000 pending=12 capacity=normal accepted=12 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[W]# 01:58:51-462  ThreadID:18 >> [NetGuard] active=26/1000 pending=12 capacity=normal accepted=13 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[W]# 01:59:51-466  ThreadID:19 >> [NetGuard] active=14/1000 pending=0 capacity=normal accepted=0 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:00:00-236  ThreadID:19 >> GetOnlineNum platform summary => total:14, dist:[1:14]
+[L]# 02:00:00-236  ThreadID:19 >> [RPC] GetOnlineNum done total=14
+[W]# 02:00:45-677  ThreadID:1 >> [Match] 1v1 入队失败：acct=YM，error=RankIsNotOpen
+[W]# 02:00:51-464  ThreadID:19 >> [NetGuard] active=26/1000 pending=12 capacity=normal accepted=12 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[L]# 02:01:27-350  ThreadID:1 >> [Token:989] => UnityClient DisConnected. remoteIp:114.220.129.191
+[W]# 02:01:51-471  ThreadID:20 >> [NetGuard] active=25/1000 pending=12 capacity=normal accepted=12 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:02:49-541  ThreadID:1 >> [Token:989] => UnityClient DisConnected. remoteIp:223.114.24.174
+[W]# 02:02:51-465  ThreadID:22 >> [NetGuard] active=25/1000 pending=12 capacity=normal accepted=13 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:03:35-427  ThreadID:1 >> [Token:974] => UnityClient DisConnected. remoteIp:175.21.216.142
+[W]# 02:03:51-475  ThreadID:14 >> [NetGuard] active=25/1000 pending=12 capacity=normal accepted=14 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12,UnauthorizedCommand=1 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[W]# 02:04:34-674  ThreadID:1 >> tid:129 is not exist.
+[W]# 02:04:51-473  ThreadID:14 >> [NetGuard] active=25/1000 pending=12 capacity=normal accepted=12 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=12 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,113.80.1.189:r0/v1,112.52.74.205:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:05:42-958  ThreadID:1 >> [Token:997] => UnityClient DisConnected. remoteIp:203.132.63.92
+[L]# 02:05:46-915  ThreadID:23 >> GetOnlineNum platform summary => total:15, dist:[1:15]
+[L]# 02:05:46-916  ThreadID:23 >> [RPC] GetOnlineNum done total=15
+[W]# 02:05:51-481  ThreadID:23 >> [NetGuard] active=23/1000 pending=8 capacity=normal accepted=9 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=10 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[W]# 02:06:51-472  ThreadID:22 >> [NetGuard] active=19/1000 pending=4 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1
+[W]# 02:07:51-471  ThreadID:3 >> [NetGuard] active=25/1000 pending=10 capacity=normal accepted=10 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[W]# 02:08:51-475  ThreadID:21 >> [NetGuard] active=25/1000 pending=10 capacity=normal accepted=10 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=10 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[L]# 02:09:26-992  ThreadID:1 >> ReachTimeLimit
+[W]# 02:09:26-993  ThreadID:1 >> tid:96 is not exist.
+[L]# 02:09:33-885  ThreadID:1 >> ReachTimeLimit
+[W]# 02:09:33-886  ThreadID:1 >> tid:97 is not exist.
+[W]# 02:09:51-472  ThreadID:21 >> [NetGuard] active=25/1000 pending=10 capacity=normal accepted=10 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=10 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,1.80.82.228:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[W]# 02:10:51-482  ThreadID:20 >> [NetGuard] active=25/1000 pending=9 capacity=normal accepted=9 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=9 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[L]# 02:11:06-498  ThreadID:1 >> ReachTimeLimit
+[W]# 02:11:06-499  ThreadID:1 >> tid:104 is not exist.
+[L]# 02:11:29-055  ThreadID:1 >> [Token:985] => UnityClient DisConnected. remoteIp:123.171.13.217
+[W]# 02:11:51-474  ThreadID:21 >> [NetGuard] active=24/1000 pending=9 capacity=normal accepted=9 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=9 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[L]# 02:12:07-645  ThreadID:1 >> ReachTimeLimit
+[W]# 02:12:07-650  ThreadID:1 >> tid:112 is not exist.
+[L]# 02:12:16-560  ThreadID:1 >> [Token:982] => UnityClient DisConnected. remoteIp:14.154.9.220
+[W]# 02:12:51-475  ThreadID:3 >> [NetGuard] active=14/1000 pending=0 capacity=normal accepted=0 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=9 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[L]# 02:12:57-775  ThreadID:1 >> [Token:990] => UnityClient DisConnected. remoteIp:139.200.102.118
+[L]# 02:13:19-822  ThreadID:1 >> ReachTimeLimit
+[W]# 02:13:19-823  ThreadID:1 >> tid:122 is not exist.
+[L]# 02:13:33-440  ThreadID:1 >> ReachTimeLimit
+[W]# 02:13:33-441  ThreadID:1 >> tid:125 is not exist.
+[W]# 02:13:51-483  ThreadID:19 >> [NetGuard] active=23/1000 pending=10 capacity=normal accepted=10 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=139.200.102.118:r0/v1
+[L]# 02:14:00-107  ThreadID:1 >> ReachTimeLimit
+[W]# 02:14:00-108  ThreadID:1 >> tid:127 is not exist.
+[L]# 02:14:34-678  ThreadID:1 >> ReachTimeLimit
+[W]# 02:14:34-678  ThreadID:1 >> tid:132 is not exist.
+[W]# 02:14:51-491  ThreadID:16 >> [NetGuard] active=23/1000 pending=8 capacity=normal accepted=10 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=10 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,115.196.73.53:r0/v1,58.209.110.136:r0/v1,139.200.102.118:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[L]# 02:15:46-936  ThreadID:16 >> GetOnlineNum platform summary => total:15, dist:[1:15]
+[L]# 02:15:46-937  ThreadID:16 >> [RPC] GetOnlineNum done total=15
+[W]# 02:15:51-482  ThreadID:19 >> [NetGuard] active=23/1000 pending=8 capacity=normal accepted=8 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=8 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[W]# 02:16:51-488  ThreadID:16 >> [NetGuard] active=24/1000 pending=7 capacity=normal accepted=9 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=8 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1,117.172.231.171:r0/v1
+[L]# 02:17:01-069  ThreadID:1 >> [Token:979] => UnityClient DisConnected. remoteIp:114.246.34.204
+[W]# 02:17:51-494  ThreadID:13 >> [NetGuard] active=23/1000 pending=7 capacity=normal accepted=7 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=7 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1
+[L]# 02:18:10-616  ThreadID:1 >> [Token:998] => UnityClient DisConnected. remoteIp:115.56.117.82
+[W]# 02:18:51-492  ThreadID:16 >> [NetGuard] active=22/1000 pending=6 capacity=normal accepted=7 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=8 topIps=218.23.45.75:r0/v1,115.56.117.82:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1
+[W]# 02:19:51-489  ThreadID:20 >> [NetGuard] active=20/1000 pending=3 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1
+[L]# 02:19:59-158  ThreadID:1 >> ReachTimeLimit
+[W]# 02:19:59-159  ThreadID:1 >> tid:155 is not exist.
+[L]# 02:20:14-392  ThreadID:1 >> [Token:979] => UnityClient DisConnected. remoteIp:123.90.77.76
+[L]# 02:20:38-577  ThreadID:1 >> ReachTimeLimit
+[W]# 02:20:38-578  ThreadID:1 >> tid:169 is not exist.
+[W]# 02:20:51-495  ThreadID:20 >> [NetGuard] active=23/1000 pending=7 capacity=normal accepted=7 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1
+[W]# 02:21:51-485  ThreadID:19 >> [NetGuard] active=24/1000 pending=7 capacity=normal accepted=8 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=7 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1,183.214.224.122:r0/v1
+[W]# 02:22:51-491  ThreadID:20 >> [NetGuard] active=24/1000 pending=6 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:23:16-114  ThreadID:1 >> ReachTimeLimit
+[W]# 02:23:16-114  ThreadID:1 >> tid:194 is not exist.
+[W]# 02:23:51-489  ThreadID:15 >> [NetGuard] active=24/1000 pending=6 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[W]# 02:24:51-493  ThreadID:16 >> [NetGuard] active=26/1000 pending=6 capacity=normal accepted=8 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:24:52-908  ThreadID:1 >> ReachTimeLimit
+[W]# 02:24:52-908  ThreadID:1 >> tid:216 is not exist.
+[L]# 02:25:21-908  ThreadID:1 >> [Token:991] => UnityClient DisConnected. remoteIp:1.80.82.228
+[L]# 02:25:46-965  ThreadID:23 >> GetOnlineNum platform summary => total:19, dist:[1:19]
+[L]# 02:25:46-966  ThreadID:23 >> [RPC] GetOnlineNum done total=19
+[W]# 02:25:51-493  ThreadID:13 >> [NetGuard] active=19/1000 pending=0 capacity=normal accepted=0 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:26:02-938  ThreadID:1 >> [Token:999] => UnityClient DisConnected. remoteIp:61.132.42.162
+[L]# 02:26:32-461  ThreadID:1 >> ReachTimeLimit
+[W]# 02:26:32-462  ThreadID:1 >> tid:230 is not exist.
+[W]# 02:26:51-490  ThreadID:23 >> [NetGuard] active=24/1000 pending=6 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[W]# 02:27:51-498  ThreadID:13 >> [NetGuard] active=24/1000 pending=6 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[W]# 02:28:51-501  ThreadID:21 >> [NetGuard] active=24/1000 pending=6 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[W]# 02:29:51-502  ThreadID:23 >> [NetGuard] active=24/1000 pending=5 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,120.197.156.16:r0/v1,111.32.118.81:r0/v1
+[L]# 02:30:00-244  ThreadID:22 >> GetOnlineNum platform summary => total:19, dist:[1:19]
+[L]# 02:30:00-244  ThreadID:22 >> [RPC] GetOnlineNum done total=19
+[L]# 02:30:29-417  ThreadID:1 >> ReachTimeLimit
+[W]# 02:30:29-418  ThreadID:1 >> tid:271 is not exist.
+[W]# 02:30:51-504  ThreadID:15 >> [NetGuard] active=24/1000 pending=5 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:31:33-382  ThreadID:1 >> ReachTimeLimit
+[W]# 02:31:33-382  ThreadID:1 >> tid:283 is not exist.
+[W]# 02:31:51-494  ThreadID:21 >> [NetGuard] active=24/1000 pending=5 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:32:51-497  ThreadID:23 >> [NetGuard] active=20/1000 pending=0 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:33:51-505  ThreadID:24 >> [NetGuard] active=26/1000 pending=5 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[W]# 02:34:51-507  ThreadID:21 >> [NetGuard] active=26/1000 pending=5 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5,UnauthorizedCommand=1 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1,14.117.146.71:r0/v1
+[L]# 02:34:59-915  ThreadID:1 >> ReachTimeLimit
+[W]# 02:34:59-916  ThreadID:1 >> tid:324 is not exist.
+[L]# 02:35:46-982  ThreadID:25 >> GetOnlineNum platform summary => total:21, dist:[1:21]
+[L]# 02:35:46-983  ThreadID:25 >> [RPC] GetOnlineNum done total=21
+[W]# 02:35:51-495  ThreadID:25 >> [NetGuard] active=26/1000 pending=5 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:36:00-437  ThreadID:1 >> ReachTimeLimit
+[W]# 02:36:00-438  ThreadID:1 >> tid:338 is not exist.
+[W]# 02:36:51-509  ThreadID:22 >> [NetGuard] active=27/1000 pending=5 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:37:51-509  ThreadID:17 >> [NetGuard] active=30/1000 pending=6 capacity=normal accepted=8 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,58.209.110.136:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:38:10-678  ThreadID:1 >> [Token:991] => UnityClient DisConnected. remoteIp:183.141.69.14
+[L]# 02:38:41-986  ThreadID:1 >> [Token:993] => UnityClient DisConnected. remoteIp:120.197.156.16
+[W]# 02:38:51-510  ThreadID:23 >> [NetGuard] active=24/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,114.220.129.191:r0/v1,111.32.118.81:r0/v1
+[W]# 02:39:51-499  ThreadID:25 >> [NetGuard] active=27/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=114.220.129.191:r0/v1
+[W]# 02:40:51-504  ThreadID:22 >> [NetGuard] active=28/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:41:51-504  ThreadID:15 >> [NetGuard] active=28/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:42:51-500  ThreadID:26 >> [NetGuard] active=28/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:43:51-504  ThreadID:25 >> [NetGuard] active=29/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:44:51-515  ThreadID:27 >> [NetGuard] active=29/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:45:05-801  ThreadID:1 >> tid:622 is not exist.
+[W]# 02:45:28-046  ThreadID:1 >> Acct:274875261 is already online.
+[L]# 02:45:28-095  ThreadID:26 >> [Token:981] => UnityClient DisConnected. remoteIp:221.238.139.110
+[L]# 02:45:47-000  ThreadID:27 >> GetOnlineNum platform summary => total:26, dist:[1:26]
+[L]# 02:45:47-001  ThreadID:27 >> [RPC] GetOnlineNum done total=26
+[W]# 02:45:51-510  ThreadID:24 >> [NetGuard] active=26/1000 pending=0 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:46:02-827  ThreadID:1 >> tid:638 is not exist.
+[W]# 02:46:22-102  ThreadID:1 >> Acct:274875261 is already online.
+[L]# 02:46:22-150  ThreadID:25 >> [Token:969] => UnityClient DisConnected. remoteIp:221.238.139.110
+[W]# 02:46:51-512  ThreadID:26 >> [NetGuard] active=30/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[W]# 02:47:51-518  ThreadID:28 >> [NetGuard] active=30/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:48:30-140  ThreadID:1 >> ReachTimeLimit
+[W]# 02:48:30-141  ThreadID:1 >> tid:520 is not exist.
+[W]# 02:48:51-508  ThreadID:15 >> [NetGuard] active=30/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:48:52-565  ThreadID:1 >> ReachTimeLimit
+[W]# 02:48:52-565  ThreadID:1 >> tid:527 is not exist.
+[W]# 02:49:51-521  ThreadID:29 >> [NetGuard] active=31/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:50:51-517  ThreadID:29 >> [NetGuard] active=31/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:51:51-509  ThreadID:29 >> [NetGuard] active=29/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:52:29-914  ThreadID:1 >> ReachTimeLimit
+[W]# 02:52:29-915  ThreadID:1 >> tid:587 is not exist.
+[L]# 02:52:43-858  ThreadID:1 >> ReachTimeLimit
+[W]# 02:52:43-858  ThreadID:1 >> tid:590 is not exist.
+[L]# 02:52:45-812  ThreadID:1 >> [Token:999] => UnityClient DisConnected. remoteIp:61.132.42.162
+[W]# 02:52:51-518  ThreadID:27 >> [NetGuard] active=28/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1
+[W]# 02:53:51-512  ThreadID:24 >> [NetGuard] active=30/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:54:51-516  ThreadID:15 >> [NetGuard] active=30/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:55:47-021  ThreadID:22 >> GetOnlineNum platform summary => total:27, dist:[1:27]
+[L]# 02:55:47-022  ThreadID:22 >> [RPC] GetOnlineNum done total=27
+[W]# 02:55:51-521  ThreadID:22 >> [NetGuard] active=31/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:56:51-513  ThreadID:3 >> [NetGuard] active=31/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:57:09-551  ThreadID:1 >> [Token:998] => UnityClient DisConnected. remoteIp:115.56.117.82
+[W]# 02:57:51-519  ThreadID:27 >> [NetGuard] active=32/1000 pending=4 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5 topIps=218.23.45.75:r0/v1,115.56.117.82:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 02:58:51-514  ThreadID:29 >> [NetGuard] active=29/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 02:59:01-947  ThreadID:29 >> GetOnlineNum platform summary => total:28, dist:[1:28]
+[L]# 02:59:01-948  ThreadID:29 >> [RPC] GetOnlineNum done total=28
+[L]# 02:59:07-034  ThreadID:18 >> [RPC] GetOnlineUsers done count=28
+[L]# 02:59:13-308  ThreadID:1 >> [Token:983] => UnityClient DisConnected. remoteIp:114.220.129.191
+[W]# 02:59:13-312  ThreadID:1 >> TokenID:983 Connection is Disconnected,cannot send netSvc msg.
+[W]# 02:59:13-316  ThreadID:1 >> TokenID:983 Connection is Disconnected,cannot send netSvc msg.
+[L]# 02:59:37-840  ThreadID:1 >> [Token:983] => UnityClient DisConnected. remoteIp:113.85.83.102
+[W]# 02:59:51-528  ThreadID:18 >> [NetGuard] active=32/1000 pending=4 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=221.4.209.162:r0/v1
+[L]# 03:00:00-248  ThreadID:18 >> GetOnlineNum platform summary => total:28, dist:[1:28]
+[L]# 03:00:00-248  ThreadID:18 >> [RPC] GetOnlineNum done total=28
+[L]# 03:00:02-249  ThreadID:18 >> [RPC] GetUserRoomInfo uid=22708 ok=True room_id=1006
+[L]# 03:00:02-410  ThreadID:18 >> [RPC] GetOnlineUsers done count=28
+[L]# 03:00:02-411  ThreadID:18 >> [RPC] GetUserRoomInfo uid=22708 ok=True room_id=1006
+[L]# 03:00:02-418  ThreadID:22 >> [RPC] GetRoomUsers room_id=1006 ok=True count=7
+[W]# 03:00:51-517  ThreadID:18 >> [NetGuard] active=33/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:01:31-685  ThreadID:1 >> ReachTimeLimit
+[W]# 03:01:31-686  ThreadID:1 >> tid:722 is not exist.
+[L]# 03:01:33-985  ThreadID:28 >> [Token:985] => UnityClient DisConnected. remoteIp:219.136.147.212
+[W]# 03:01:34-003  ThreadID:1 >> TokenID:985 Connection is Disconnected,cannot send netSvc msg.
+[W]# 03:01:34-005  ThreadID:1 >> TokenID:985 Connection is Disconnected,cannot send netSvc msg.
+[W]# 03:01:34-006  ThreadID:1 >> TokenID:985 Connection is Disconnected,cannot send netSvc msg.
+[W]# 03:01:51-531  ThreadID:18 >> [NetGuard] active=34/1000 pending=4 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:02:32-066  ThreadID:1 >> ReachTimeLimit
+[W]# 03:02:32-066  ThreadID:1 >> tid:745 is not exist.
+[W]# 03:02:51-523  ThreadID:18 >> [NetGuard] active=35/1000 pending=5 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 03:03:51-606  ThreadID:24 >> [NetGuard] active=35/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 03:04:51-526  ThreadID:18 >> [NetGuard] active=33/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:05:47-029  ThreadID:18 >> GetOnlineNum platform summary => total:32, dist:[1:32]
+[L]# 03:05:47-029  ThreadID:18 >> [RPC] GetOnlineNum done total=32
+[W]# 03:05:51-529  ThreadID:28 >> [NetGuard] active=34/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1
+[L]# 03:06:09-085  ThreadID:1 >> ReachTimeLimit
+[W]# 03:06:09-085  ThreadID:1 >> tid:782 is not exist.
+[L]# 03:06:13-686  ThreadID:18 >> GetOnlineNum platform summary => total:32, dist:[1:32]
+[L]# 03:06:13-686  ThreadID:18 >> [RPC] GetOnlineNum done total=32
+[L]# 03:06:16-888  ThreadID:28 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 03:06:51-522  ThreadID:15 >> [NetGuard] active=36/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:07:09-065  ThreadID:21 >> [RPC] SendMail batch=1796972829020019000 scope=UidList uid=0 uid_count=5 ok=True
+[L]# 03:07:09-190  ThreadID:21 >> [RPC] GetMailSendTask task=3283 ok=True
+[L]# 03:07:10-317  ThreadID:24 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 03:07:49-240  ThreadID:25 >> [RPC] SendMail batch=1796972869207223400 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 03:07:49-347  ThreadID:24 >> [RPC] GetMailSendTask task=3284 ok=True
+[L]# 03:07:50-517  ThreadID:24 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 03:07:51-527  ThreadID:24 >> [NetGuard] active=36/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:08:16-969  ThreadID:28 >> [RPC] SendMail batch=1796972896918132100 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 03:08:17-061  ThreadID:28 >> [RPC] GetMailSendTask task=3285 ok=True
+[L]# 03:08:18-171  ThreadID:24 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 03:08:51-535  ThreadID:24 >> [NetGuard] active=36/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 03:09:51-525  ThreadID:24 >> [NetGuard] active=37/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:10:38-282  ThreadID:24 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 03:10:51-525  ThreadID:21 >> [NetGuard] active=38/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:11:44-385  ThreadID:26 >> [RPC] SendMail batch=1796973104383892000 scope=UidList uid=0 uid_count=1 ok=False
+[L]# 03:11:50-203  ThreadID:24 >> [RPC] SendMail batch=1796973110202755900 scope=UidList uid=0 uid_count=1 ok=False
+[W]# 03:11:51-527  ThreadID:21 >> [NetGuard] active=34/1000 pending=0 capacity=normal accepted=0 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:12:18-630  ThreadID:21 >> [RPC] SendMail batch=1796973138626421300 scope=UidList uid=0 uid_count=1 ok=False
+[L]# 03:12:21-089  ThreadID:21 >> GetOnlineNum platform summary => total:34, dist:[1:34]
+[L]# 03:12:21-089  ThreadID:21 >> [RPC] GetOnlineNum done total=34
+[L]# 03:12:23-700  ThreadID:23 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 03:12:42-973  ThreadID:21 >> [RPC] SendMail batch=1796973162971326600 scope=UidList uid=0 uid_count=1 ok=False
+[L]# 03:12:46-314  ThreadID:25 >> [RPC] SendMail batch=1796973166312389300 scope=UidList uid=0 uid_count=1 ok=False
+[W]# 03:12:51-531  ThreadID:21 >> [NetGuard] active=39/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[W]# 03:13:51-534  ThreadID:15 >> [NetGuard] active=39/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 03:14:51-540  ThreadID:15 >> [NetGuard] active=40/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:14:56-142  ThreadID:1 >> ReachTimeLimit
+[W]# 03:14:56-143  ThreadID:1 >> tid:909 is not exist.
+[L]# 03:15:47-043  ThreadID:15 >> GetOnlineNum platform summary => total:37, dist:[1:37]
+[L]# 03:15:47-044  ThreadID:15 >> [RPC] GetOnlineNum done total=37
+[W]# 03:15:51-544  ThreadID:26 >> [NetGuard] active=41/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:16:40-464  ThreadID:1 >> [Token:991] => UnityClient DisConnected. remoteIp:117.148.92.8
+[W]# 03:16:51-538  ThreadID:23 >> [NetGuard] active=40/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=5,UnauthorizedCommand=2 topIps=117.148.92.8:r0/v3,218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:16:56-971  ThreadID:1 >> ReachTimeLimit
+[W]# 03:16:56-972  ThreadID:1 >> tid:933 is not exist.
+[L]# 03:17:28-797  ThreadID:21 >> GetOnlineNum platform summary => total:37, dist:[1:37]
+[L]# 03:17:28-798  ThreadID:21 >> [RPC] GetOnlineNum done total=37
+[L]# 03:17:31-999  ThreadID:23 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 03:17:38-149  ThreadID:1 >> [Token:984] => UnityClient DisConnected. remoteIp:223.81.156.50
+[W]# 03:17:51-534  ThreadID:26 >> [NetGuard] active=38/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:18:42-835  ThreadID:15 >> GetOnlineNum platform summary => total:38, dist:[1:38]
+[L]# 03:18:42-836  ThreadID:15 >> [RPC] GetOnlineNum done total=38
+[W]# 03:18:51-541  ThreadID:25 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1
+[W]# 03:19:51-534  ThreadID:21 >> [NetGuard] active=42/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:20:47-883  ThreadID:15 >> GetOnlineNum platform summary => total:38, dist:[1:38]
+[L]# 03:20:47-884  ThreadID:15 >> [RPC] GetOnlineNum done total=38
+[L]# 03:20:49-208  ThreadID:15 >> GetOnlineNum platform summary => total:38, dist:[1:38]
+[L]# 03:20:49-208  ThreadID:15 >> [RPC] GetOnlineNum done total=38
+[W]# 03:20:51-538  ThreadID:23 >> [NetGuard] active=42/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:20:52-260  ThreadID:21 >> [RPC] GetOnlineUsers done count=38
+[L]# 03:20:58-673  ThreadID:23 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 03:21:10-453  ThreadID:21 >> [RPC] SendMail batch=1796973670452775600 scope=UidList uid=0 uid_count=1 ok=False
+[W]# 03:21:51-541  ThreadID:25 >> [NetGuard] active=42/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 03:22:51-539  ThreadID:23 >> [NetGuard] active=42/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,125.80.139.253:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:23:08-110  ThreadID:1 >> [Token:998] => UnityClient DisConnected. remoteIp:182.38.65.193
+[W]# 03:23:51-542  ThreadID:24 >> [NetGuard] active=44/1000 pending=4 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[W]# 03:24:51-544  ThreadID:26 >> [NetGuard] active=41/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1,114.220.129.191:r0/v1
+[L]# 03:25:47-063  ThreadID:18 >> GetOnlineNum platform summary => total:41, dist:[1:41]
+[L]# 03:25:47-063  ThreadID:18 >> [RPC] GetOnlineNum done total=41
+[W]# 03:25:51-547  ThreadID:18 >> [NetGuard] active=44/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=114.220.129.191:r0/v1
+[W]# 03:26:51-540  ThreadID:21 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,116.16.244.26:r0/v1,111.32.118.81:r0/v1
+[L]# 03:27:38-239  ThreadID:1 >> ReachTimeLimit
+[W]# 03:27:38-240  ThreadID:1 >> tid:1129 is not exist.
+[W]# 03:27:51-555  ThreadID:25 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 03:28:51-552  ThreadID:21 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:29:48-684  ThreadID:1 >> [Token:959] => UnityClient DisConnected. remoteIp:125.112.231.176
+[W]# 03:29:51-543  ThreadID:21 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:29:58-545  ThreadID:1 >> [Token:957] => UnityClient DisConnected. remoteIp:114.220.129.191
+[L]# 03:30:00-236  ThreadID:22 >> GetOnlineNum platform summary => total:39, dist:[1:39]
+[L]# 03:30:00-237  ThreadID:22 >> [RPC] GetOnlineNum done total=39
+[W]# 03:30:51-544  ThreadID:21 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 03:31:51-546  ThreadID:22 >> [NetGuard] active=43/1000 pending=1 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,114.220.129.191:r0/v1
+[W]# 03:32:51-549  ThreadID:3 >> [NetGuard] active=44/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=111.32.118.81:r0/v1
+[W]# 03:33:51-548  ThreadID:21 >> [NetGuard] active=45/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:34:10-307  ThreadID:1 >> [Token:955] => UnityClient DisConnected. remoteIp:61.243.148.43
+[W]# 03:34:51-548  ThreadID:22 >> [NetGuard] active=45/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:35:47-071  ThreadID:3 >> GetOnlineNum platform summary => total:43, dist:[1:43]
+[L]# 03:35:47-072  ThreadID:3 >> [RPC] GetOnlineNum done total=43
+[L]# 03:35:47-584  ThreadID:3 >> [Token:962] => UnityClient DisConnected. remoteIp:171.11.25.6
+[W]# 03:35:47-588  ThreadID:1 >> TokenID:962 Connection is Disconnected,cannot send netSvc msg.
+[W]# 03:35:47-591  ThreadID:1 >> TokenID:962 Connection is Disconnected,cannot send netSvc msg.
+[W]# 03:35:47-593  ThreadID:1 >> TokenID:962 Connection is Disconnected,cannot send netSvc msg.
+[W]# 03:35:51-547  ThreadID:3 >> [NetGuard] active=44/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 03:36:51-549  ThreadID:20 >> [NetGuard] active=44/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:37:28-310  ThreadID:1 >> ReachTimeLimit
+[W]# 03:37:28-311  ThreadID:1 >> tid:1326 is not exist.
+[W]# 03:37:51-549  ThreadID:3 >> [NetGuard] active=43/1000 pending=0 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:38:26-396  ThreadID:1 >> [Token:956] => UnityClient DisConnected. remoteIp:61.243.148.43
+[L]# 03:38:48-911  ThreadID:1 >> [Token:979] => UnityClient DisConnected. remoteIp:61.241.200.128
+[W]# 03:38:51-560  ThreadID:22 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[L]# 03:39:06-576  ThreadID:1 >> [Token:966] => UnityClient DisConnected. remoteIp:115.63.165.159
+[W]# 03:39:51-554  ThreadID:20 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:40:19-672  ThreadID:1 >> ReachTimeLimit
+[W]# 03:40:19-673  ThreadID:1 >> tid:1380 is not exist.
+[W]# 03:40:51-555  ThreadID:16 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:40:53-609  ThreadID:1 >> [Token:993] => UnityClient DisConnected. remoteIp:221.4.209.162
+[W]# 03:41:51-557  ThreadID:13 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:42:24-659  ThreadID:1 >> ReachTimeLimit
+[W]# 03:42:24-659  ThreadID:1 >> tid:1416 is not exist.
+[W]# 03:42:51-554  ThreadID:19 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 03:43:51-560  ThreadID:3 >> [NetGuard] active=41/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:44:13-048  ThreadID:1 >> [Token:958] => UnityClient DisConnected. remoteIp:113.85.83.102
+[W]# 03:44:51-567  ThreadID:3 >> [NetGuard] active=40/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 03:45:23-995  ThreadID:1 >> ReachTimeLimit
+[W]# 03:45:23-997  ThreadID:1 >> tid:1464 is not exist.
+[L]# 03:45:47-090  ThreadID:13 >> GetOnlineNum platform summary => total:39, dist:[1:39]
+[L]# 03:45:47-090  ThreadID:13 >> [RPC] GetOnlineNum done total=39
+[W]# 03:45:51-565  ThreadID:3 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=111.32.118.81:r0/v1
+[L]# 03:45:59-330  ThreadID:1 >> [Token:974] => UnityClient DisConnected. remoteIp:182.130.255.237
+[L]# 03:46:45-855  ThreadID:1 >> [Token:959] => UnityClient DisConnected. remoteIp:125.112.231.176
+[W]# 03:46:51-561  ThreadID:19 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:47:09-519  ThreadID:1 >> [Token:959] => UnityClient DisConnected. remoteIp:14.154.9.220
+[W]# 03:47:51-558  ThreadID:22 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:48:32-472  ThreadID:1 >> ReachTimeLimit
+[W]# 03:48:32-473  ThreadID:1 >> tid:1517 is not exist.
+[W]# 03:48:51-571  ThreadID:13 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:49:42-960  ThreadID:19 >> [Token:993] => UnityClient DisConnected. remoteIp:125.110.124.66
+[W]# 03:49:51-561  ThreadID:16 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2,UnauthorizedCommand=1 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,125.110.124.66:r0/v1
+[L]# 03:50:32-079  ThreadID:1 >> ReachTimeLimit
+[W]# 03:50:32-079  ThreadID:1 >> tid:1548 is not exist.
+[W]# 03:50:51-573  ThreadID:19 >> [NetGuard] active=39/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:51:13-787  ThreadID:1 >> [Token:972] => UnityClient DisConnected. remoteIp:14.117.146.71
+[L]# 03:51:24-164  ThreadID:1 >> [Token:973] => UnityClient DisConnected. remoteIp:111.36.112.107
+[L]# 03:51:28-505  ThreadID:3 >> GetOnlineNum platform summary => total:36, dist:[1:36]
+[L]# 03:51:28-505  ThreadID:3 >> [RPC] GetOnlineNum done total=36
+[W]# 03:51:51-561  ThreadID:13 >> [NetGuard] active=38/1000 pending=1 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 03:52:10-436  ThreadID:1 >> ReachTimeLimit
+[W]# 03:52:10-437  ThreadID:1 >> tid:1578 is not exist.
+[L]# 03:52:23-239  ThreadID:20 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 03:52:35-924  ThreadID:3 >> [RPC] SendMail batch=1796975555923010700 scope=UidList uid=0 uid_count=1 ok=False
+[W]# 03:52:51-573  ThreadID:3 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=111.32.118.81:r0/v1
+[L]# 03:53:05-247  ThreadID:13 >> [RPC] SendMail batch=1796975585189982100 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 03:53:05-341  ThreadID:20 >> [RPC] GetMailSendTask task=3286 ok=True
+[L]# 03:53:06-499  ThreadID:16 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 03:53:28-413  ThreadID:1 >> [Token:984] => UnityClient DisConnected. remoteIp:14.127.76.242
+[W]# 03:53:51-564  ThreadID:20 >> [NetGuard] active=38/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:53:53-724  ThreadID:16 >> [RPC] SendMail batch=1796975633682762700 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 03:53:53-816  ThreadID:20 >> [RPC] GetMailSendTask task=3287 ok=True
+[L]# 03:53:54-940  ThreadID:3 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 03:54:32-896  ThreadID:22 >> [RPC] SendMail batch=1796975672852550400 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 03:54:33-079  ThreadID:3 >> [RPC] GetMailSendTask task=3288 ok=True
+[L]# 03:54:34-236  ThreadID:3 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 03:54:51-579  ThreadID:16 >> [NetGuard] active=38/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:55:08-121  ThreadID:1 >> ReachTimeLimit
+[W]# 03:55:08-122  ThreadID:1 >> tid:1617 is not exist.
+[L]# 03:55:47-108  ThreadID:22 >> GetOnlineNum platform summary => total:36, dist:[1:36]
+[L]# 03:55:47-108  ThreadID:22 >> [RPC] GetOnlineNum done total=36
+[W]# 03:55:51-575  ThreadID:3 >> [NetGuard] active=38/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 03:56:51-566  ThreadID:14 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 03:57:08-980  ThreadID:1 >> ReachTimeLimit
+[W]# 03:57:08-981  ThreadID:1 >> tid:1649 is not exist.
+[L]# 03:57:22-475  ThreadID:14 >> [RPC] SendMail batch=1796975842446252700 scope=UidList uid=0 uid_count=2 ok=True
+[L]# 03:57:22-629  ThreadID:20 >> [RPC] GetMailSendTask task=3289 ok=True
+[L]# 03:57:23-772  ThreadID:14 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 03:57:51-570  ThreadID:20 >> [NetGuard] active=39/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 03:58:22-135  ThreadID:1 >> ReachTimeLimit
+[W]# 03:58:22-136  ThreadID:1 >> tid:1668 is not exist.
+[L]# 03:58:29-732  ThreadID:1 >> ReachTimeLimit
+[W]# 03:58:29-732  ThreadID:1 >> tid:1669 is not exist.
+[W]# 03:58:51-568  ThreadID:22 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=111.32.118.81:r0/v1
+[W]# 03:59:51-579  ThreadID:14 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:00:00-395  ThreadID:16 >> GetOnlineNum platform summary => total:39, dist:[1:39]
+[L]# 04:00:00-395  ThreadID:16 >> [RPC] GetOnlineNum done total=39
+[L]# 04:00:27-281  ThreadID:14 >> [RPC] RevokeMailBatch batch=1796975842446252700 ok=True
+[L]# 04:00:27-437  ThreadID:13 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 04:00:51-571  ThreadID:16 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:01:43-666  ThreadID:22 >> Acct:xiaohuixu login failed, pb_error:AccountNotExist
+[W]# 04:01:47-653  ThreadID:22 >> Acct:noodles login failed, pb_error:AccountNotExist
+[W]# 04:01:51-571  ThreadID:22 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:01:52-033  ThreadID:19 >> Acct:noodlesbro login failed, pb_error:AccountNotExist
+[L]# 04:02:23-053  ThreadID:22 >> [RPC] SendMail batch=1796976142991716600 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 04:02:23-179  ThreadID:16 >> [RPC] GetMailSendTask task=3290 ok=True
+[L]# 04:02:24-338  ThreadID:22 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 04:02:33-121  ThreadID:1 >> [Token:993] => UnityClient DisConnected. remoteIp:123.124.88.82
+[L]# 04:02:33-122  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[W]# 04:02:51-585  ThreadID:22 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,123.124.88.82:r0/v1
+[L]# 04:03:02-852  ThreadID:1 >> ReachTimeLimit
+[W]# 04:03:02-852  ThreadID:1 >> tid:1724 is not exist.
+[W]# 04:03:13-313  ThreadID:14 >> Acct:noodlesbro login failed, pb_error:AccountNotExist
+[W]# 04:03:13-780  ThreadID:16 >> Acct:noodlesbro login failed, pb_error:AccountNotExist
+[W]# 04:03:21-643  ThreadID:14 >> Acct:530068611 login failed, pb_error:AccountNotExist
+[L]# 04:03:37-323  ThreadID:14 >> [RPC] SendMail batch=1796976217304421300 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 04:03:37-446  ThreadID:13 >> [RPC] GetMailSendTask task=3291 ok=True
+[L]# 04:03:38-618  ThreadID:13 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 04:03:44-029  ThreadID:1 >> [Token:993] => UnityClient DisConnected. remoteIp:123.124.88.82
+[L]# 04:03:44-030  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[W]# 04:03:51-577  ThreadID:14 >> [NetGuard] active=40/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,123.124.88.82:r0/v1
+[L]# 04:04:04-176  ThreadID:1 >> [Token:957] => UnityClient DisConnected. remoteIp:114.220.129.191
+[L]# 04:04:30-024  ThreadID:8 >> [RPC] SendMail batch=1796976269968078700 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 04:04:30-180  ThreadID:20 >> [RPC] GetMailSendTask task=3292 ok=True
+[L]# 04:04:31-368  ThreadID:13 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 04:04:51-588  ThreadID:14 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 04:04:54-876  ThreadID:1 >> [Token:993] => UnityClient DisConnected. remoteIp:123.124.88.82
+[L]# 04:04:54-876  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[W]# 04:05:10-296  ThreadID:16 >> Acct:530068611 login failed, pb_error:AccountNotExist
+[L]# 04:05:38-450  ThreadID:20 >> [RPC] SendMail batch=1796976338400727600 scope=UidList uid=0 uid_count=1 ok=True
+[L]# 04:05:38-575  ThreadID:20 >> [RPC] GetMailSendTask task=3293 ok=True
+[L]# 04:05:39-723  ThreadID:13 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[L]# 04:05:47-118  ThreadID:16 >> GetOnlineNum platform summary => total:39, dist:[1:39]
+[L]# 04:05:47-118  ThreadID:16 >> [RPC] GetOnlineNum done total=39
+[W]# 04:05:51-575  ThreadID:16 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2,UnauthorizedCommand=3 topIps=123.124.88.82:r0/v4,111.32.118.81:r0/v1
+[L]# 04:06:05-646  ThreadID:1 >> [Token:993] => UnityClient DisConnected. remoteIp:123.124.88.82
+[L]# 04:06:05-646  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[W]# 04:06:51-576  ThreadID:20 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,123.124.88.82:r0/v1
+[L]# 04:07:19-289  ThreadID:13 >> [RPC] RevokeMailBatch batch=1796975585189982100 ok=True
+[L]# 04:07:19-414  ThreadID:14 >> [RPC] GetRecentMailBatches limit=50 ok=True count=50
+[W]# 04:07:51-589  ThreadID:13 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:07:54-854  ThreadID:1 >> ReachTimeLimit
+[W]# 04:07:54-854  ThreadID:1 >> tid:1784 is not exist.
+[L]# 04:08:06-725  ThreadID:1 >> [Token:958] => UnityClient DisConnected. remoteIp:221.4.209.162
+[L]# 04:08:08-894  ThreadID:8 >> GetOnlineNum platform summary => total:39, dist:[1:39]
+[L]# 04:08:08-895  ThreadID:8 >> [RPC] GetOnlineNum done total=39
+[L]# 04:08:26-414  ThreadID:14 >> GetOnlineNum platform summary => total:39, dist:[1:39]
+[L]# 04:08:26-415  ThreadID:14 >> [RPC] GetOnlineNum done total=39
+[W]# 04:08:51-577  ThreadID:20 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:09:09-883  ThreadID:1 >> ReachTimeLimit
+[W]# 04:09:09-883  ThreadID:1 >> tid:1810 is not exist.
+[W]# 04:09:51-587  ThreadID:20 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:10:49-572  ThreadID:1 >> ReachTimeLimit
+[W]# 04:10:49-573  ThreadID:1 >> tid:1827 is not exist.
+[W]# 04:10:51-589  ThreadID:20 >> [NetGuard] active=41/1000 pending=1 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:11:51-581  ThreadID:17 >> [NetGuard] active=44/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=112.49.168.187:r0/v1
+[L]# 04:12:04-769  ThreadID:1 >> ReachTimeLimit
+[W]# 04:12:04-770  ThreadID:1 >> tid:1859 is not exist.
+[W]# 04:12:51-580  ThreadID:17 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[W]# 04:13:51-589  ThreadID:17 >> [NetGuard] active=44/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:14:50-578  ThreadID:1 >> ReachTimeLimit
+[W]# 04:14:50-578  ThreadID:1 >> tid:1896 is not exist.
+[W]# 04:14:51-581  ThreadID:17 >> [NetGuard] active=45/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[L]# 04:15:20-503  ThreadID:1 >> ReachTimeLimit
+[W]# 04:15:20-504  ThreadID:1 >> tid:1902 is not exist.
+[L]# 04:15:32-016  ThreadID:1 >> ReachTimeLimit
+[W]# 04:15:32-017  ThreadID:1 >> tid:1905 is not exist.
+[L]# 04:15:47-135  ThreadID:21 >> GetOnlineNum platform summary => total:44, dist:[1:44]
+[L]# 04:15:47-136  ThreadID:21 >> [RPC] GetOnlineNum done total=44
+[W]# 04:15:51-595  ThreadID:8 >> [NetGuard] active=47/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:16:02-023  ThreadID:1 >> [Token:985] => UnityClient DisConnected. remoteIp:219.136.147.212
+[L]# 04:16:02-273  ThreadID:1 >> [Token:954] => UnityClient DisConnected. remoteIp:115.210.104.16
+[W]# 04:16:51-596  ThreadID:3 >> [NetGuard] active=46/1000 pending=1 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,115.210.104.16:r0/v1
+[L]# 04:17:04-416  ThreadID:1 >> [Token:954] => UnityClient DisConnected. remoteIp:219.136.147.212
+[W]# 04:17:51-588  ThreadID:3 >> [NetGuard] active=45/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[W]# 04:18:51-599  ThreadID:19 >> [NetGuard] active=47/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=111.32.118.81:r0/v1
+[L]# 04:19:08-491  ThreadID:1 >> ReachTimeLimit
+[W]# 04:19:08-491  ThreadID:1 >> tid:1956 is not exist.
+[W]# 04:19:51-587  ThreadID:18 >> [NetGuard] active=47/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:20:51-602  ThreadID:19 >> [NetGuard] active=47/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:20:58-539  ThreadID:1 >> [Token:993] => UnityClient DisConnected. remoteIp:222.170.9.174
+[L]# 04:21:14-703  ThreadID:1 >> [Token:984] => UnityClient DisConnected. remoteIp:61.132.42.162
+[W]# 04:21:51-600  ThreadID:18 >> [NetGuard] active=45/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:21:55-102  ThreadID:1 >> ReachTimeLimit
+[W]# 04:21:55-103  ThreadID:1 >> tid:1997 is not exist.
+[L]# 04:22:09-122  ThreadID:1 >> ReachTimeLimit
+[W]# 04:22:09-123  ThreadID:1 >> tid:2000 is not exist.
+[L]# 04:22:15-439  ThreadID:1 >> [Token:956] => UnityClient DisConnected. remoteIp:123.124.88.82
+[W]# 04:22:51-598  ThreadID:23 >> [NetGuard] active=44/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:23:35-661  ThreadID:1 >> ReachTimeLimit
+[W]# 04:23:35-662  ThreadID:1 >> tid:2021 is not exist.
+[W]# 04:23:51-594  ThreadID:23 >> [NetGuard] active=43/1000 pending=0 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:24:22-273  ThreadID:1 >> ReachTimeLimit
+[W]# 04:24:22-274  ThreadID:1 >> tid:2038 is not exist.
+[L]# 04:24:25-770  ThreadID:1 >> [Token:980] => UnityClient DisConnected. remoteIp:219.132.26.230
+[L]# 04:24:33-509  ThreadID:1 >> [Token:956] => UnityClient DisConnected. remoteIp:112.232.208.118
+[W]# 04:24:51-594  ThreadID:25 >> [NetGuard] active=44/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[L]# 04:25:19-654  ThreadID:1 >> [Token:973] => UnityClient DisConnected. remoteIp:182.130.255.237
+[W]# 04:25:19-656  ThreadID:1 >> TokenID:973 Connection is Disconnected,cannot send netSvc msg.
+[L]# 04:25:31-329  ThreadID:1 >> [Token:979] => UnityClient DisConnected. remoteIp:113.201.131.132
+[L]# 04:25:47-163  ThreadID:18 >> GetOnlineNum platform summary => total:40, dist:[1:39, 2:1]
+[L]# 04:25:47-163  ThreadID:18 >> [RPC] GetOnlineNum done total=40
+[W]# 04:25:51-604  ThreadID:18 >> [NetGuard] active=43/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[L]# 04:26:29-503  ThreadID:1 >> ReachTimeLimit
+[W]# 04:26:29-503  ThreadID:1 >> tid:2069 is not exist.
+[L]# 04:26:37-600  ThreadID:1 >> [Token:973] => UnityClient DisConnected. remoteIp:1.80.82.228
+[W]# 04:26:51-593  ThreadID:25 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[W]# 04:27:51-593  ThreadID:23 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:28:23-372  ThreadID:1 >> [Token:979] => UnityClient DisConnected. remoteIp:113.201.131.132
+[W]# 04:28:51-606  ThreadID:17 >> [NetGuard] active=43/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[W]# 04:29:51-596  ThreadID:3 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[L]# 04:30:00-248  ThreadID:3 >> GetOnlineNum platform summary => total:41, dist:[1:40, 2:1]
+[L]# 04:30:00-248  ThreadID:3 >> [RPC] GetOnlineNum done total=41
+[W]# 04:30:51-608  ThreadID:17 >> [NetGuard] active=42/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,113.201.131.132:r0/v1
+[L]# 04:31:23-735  ThreadID:1 >> [Token:969] => UnityClient DisConnected. remoteIp:60.21.137.34
+[W]# 04:31:51-597  ThreadID:3 >> [NetGuard] active=43/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=111.32.118.81:r0/v1,60.21.137.34:r0/v1
+[L]# 04:32:34-033  ThreadID:1 >> [Token:966] => UnityClient DisConnected. remoteIp:49.115.50.252
+[L]# 04:32:47-881  ThreadID:1 >> [Token:991] => UnityClient DisConnected. remoteIp:183.4.26.179
+[L]# 04:32:50-090  ThreadID:1 >> ReachTimeLimit
+[W]# 04:32:50-091  ThreadID:1 >> tid:2163 is not exist.
+[W]# 04:32:51-607  ThreadID:18 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[L]# 04:33:20-333  ThreadID:1 >> ReachTimeLimit
+[W]# 04:33:20-334  ThreadID:1 >> tid:2175 is not exist.
+[W]# 04:33:51-599  ThreadID:3 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[L]# 04:34:20-418  ThreadID:1 >> ReachTimeLimit
+[W]# 04:34:20-418  ThreadID:1 >> tid:2190 is not exist.
+[W]# 04:34:51-603  ThreadID:19 >> [NetGuard] active=43/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,113.201.131.132:r0/v1
+[L]# 04:35:30-008  ThreadID:1 >> [Token:976] => UnityClient DisConnected. remoteIp:120.229.152.243
+[L]# 04:35:40-655  ThreadID:1 >> [Token:963] => UnityClient DisConnected. remoteIp:218.206.13.168
+[L]# 04:35:47-171  ThreadID:15 >> GetOnlineNum platform summary => total:39, dist:[1:38, 2:1]
+[L]# 04:35:47-172  ThreadID:15 >> [RPC] GetOnlineNum done total=39
+[W]# 04:35:51-611  ThreadID:23 >> [NetGuard] active=43/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:36:09-423  ThreadID:1 >> tid:2375 is not exist.
+[L]# 04:36:30-044  ThreadID:1 >> ReachTimeLimit
+[W]# 04:36:30-045  ThreadID:1 >> tid:2234 is not exist.
+[W]# 04:36:51-616  ThreadID:8 >> [NetGuard] active=40/1000 pending=0 capacity=normal accepted=0 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,120.239.18.158:r0/v1
+[L]# 04:37:16-177  ThreadID:1 >> [Token:998] => UnityClient DisConnected. remoteIp:112.226.140.162
+[W]# 04:37:51-614  ThreadID:21 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=none topIps=none
+[L]# 04:38:37-376  ThreadID:1 >> ReachTimeLimit
+[W]# 04:38:37-378  ThreadID:1 >> tid:2269 is not exist.
+[W]# 04:38:51-604  ThreadID:19 >> [NetGuard] active=44/1000 pending=3 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:39:05-954  ThreadID:1 >> [Token:966] => UnityClient DisConnected. remoteIp:123.124.88.82
+[L]# 04:39:13-698  ThreadID:1 >> ReachTimeLimit
+[W]# 04:39:13-699  ThreadID:1 >> tid:2272 is not exist.
+[L]# 04:39:50-874  ThreadID:1 >> [Token:998] => UnityClient DisConnected. remoteIp:183.141.69.14
+[W]# 04:39:51-607  ThreadID:21 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:40:29-139  ThreadID:1 >> [Token:972] => UnityClient DisConnected. remoteIp:60.222.189.104
+[W]# 04:40:51-605  ThreadID:14 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:41:51-616  ThreadID:8 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:42:51-606  ThreadID:20 >> [NetGuard] active=42/1000 pending=1 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:43:51-607  ThreadID:14 >> [NetGuard] active=42/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 04:43:55-210  ThreadID:1 >> [Token:999] => UnityClient DisConnected. remoteIp:175.43.65.160
+[W]# 04:44:51-618  ThreadID:16 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=111.32.118.81:r0/v1
+[L]# 04:45:43-532  ThreadID:1 >> ReachTimeLimit
+[W]# 04:45:43-533  ThreadID:1 >> tid:2368 is not exist.
+[L]# 04:45:47-185  ThreadID:16 >> GetOnlineNum platform summary => total:40, dist:[1:39, 2:1]
+[L]# 04:45:47-185  ThreadID:16 >> [RPC] GetOnlineNum done total=40
+[W]# 04:45:51-609  ThreadID:19 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:46:51-612  ThreadID:16 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[W]# 04:47:51-615  ThreadID:22 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:48:29-330  ThreadID:1 >> ReachTimeLimit
+[W]# 04:48:29-331  ThreadID:1 >> tid:2430 is not exist.
+[L]# 04:48:51-073  ThreadID:1 >> ReachTimeLimit
+[W]# 04:48:51-074  ThreadID:1 >> tid:2439 is not exist.
+[W]# 04:48:51-620  ThreadID:20 >> [NetGuard] active=43/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:49:50-164  ThreadID:1 >> [Token:971] => UnityClient DisConnected. remoteIp:123.119.205.109
+[L]# 04:49:50-995  ThreadID:1 >> ReachTimeLimit
+[W]# 04:49:50-995  ThreadID:1 >> tid:2457 is not exist.
+[W]# 04:49:51-613  ThreadID:13 >> [NetGuard] active=41/1000 pending=1 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,112.94.213.91:r0/v1
+[L]# 04:50:07-448  ThreadID:1 >> ReachTimeLimit
+[W]# 04:50:07-449  ThreadID:1 >> tid:2459 is not exist.
+[L]# 04:50:07-650  ThreadID:1 >> [Token:963] => UnityClient DisConnected. remoteIp:61.240.201.54
+[L]# 04:50:40-265  ThreadID:1 >> [Token:969] => UnityClient DisConnected. remoteIp:58.211.210.210
+[W]# 04:50:51-617  ThreadID:14 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=112.94.213.91:r0/v1
+[W]# 04:51:38-041  ThreadID:14 >> Acct:1244723664 login failed, pb_error:AccountIsBan
+[W]# 04:51:40-979  ThreadID:23 >> Acct:1244723664 login failed, pb_error:AccountIsBan
+[W]# 04:51:51-622  ThreadID:13 >> [NetGuard] active=42/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,112.94.213.91:r0/v1
+[L]# 04:52:34-906  ThreadID:1 >> [Token:969] => UnityClient DisConnected. remoteIp:115.62.204.44
+[L]# 04:52:34-907  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[W]# 04:52:51-629  ThreadID:20 >> [NetGuard] active=42/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,115.62.204.44:r0/v1,112.94.213.91:r0/v1
+[W]# 04:53:29-793  ThreadID:14 >> Acct:1244723664 login failed, pb_error:AccountIsBan
+[L]# 04:53:45-749  ThreadID:1 >> [Token:966] => UnityClient DisConnected. remoteIp:115.62.204.44
+[L]# 04:53:45-750  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[W]# 04:53:51-630  ThreadID:13 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,115.62.204.44:r0/v1,112.94.213.91:r0/v1
+[W]# 04:54:51-618  ThreadID:20 >> [NetGuard] active=44/1000 pending=6 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 04:55:47-207  ThreadID:8 >> GetOnlineNum platform summary => total:38, dist:[1:37, 2:1]
+[L]# 04:55:47-207  ThreadID:8 >> [RPC] GetOnlineNum done total=38
+[W]# 04:55:51-620  ThreadID:18 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=6 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,115.62.204.44:r0/v1,14.19.76.215:r0/v1,112.94.213.91:r0/v1,123.90.77.76:r0/v1
+[W]# 04:56:51-619  ThreadID:15 >> [NetGuard] active=43/1000 pending=3 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,115.62.204.44:r0/v1,112.94.213.91:r0/v1
+[W]# 04:57:51-633  ThreadID:23 >> [NetGuard] active=45/1000 pending=5 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=111.32.118.81:r0/v1,115.62.204.44:r0/v1,14.19.76.215:r0/v1
+[L]# 04:58:29-126  ThreadID:1 >> [Token:969] => UnityClient DisConnected. remoteIp:115.62.204.44
+[L]# 04:58:29-126  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[L]# 04:58:35-060  ThreadID:1 >> [Token:967] => UnityClient DisConnected. remoteIp:183.138.6.251
+[W]# 04:58:51-629  ThreadID:23 >> [NetGuard] active=44/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,115.62.204.44:r0/v1,14.19.76.215:r0/v1
+[L]# 04:58:59-156  ThreadID:1 >> [Token:970] => UnityClient DisConnected. remoteIp:125.80.139.253
+[L]# 04:59:08-840  ThreadID:1 >> ReachTimeLimit
+[W]# 04:59:08-840  ThreadID:1 >> tid:2597 is not exist.
+[L]# 04:59:41-019  ThreadID:1 >> [Token:967] => UnityClient DisConnected. remoteIp:115.62.204.44
+[L]# 04:59:41-020  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[W]# 04:59:51-624  ThreadID:14 >> [NetGuard] active=44/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,115.62.204.44:r0/v1,14.19.76.215:r0/v1
+[W]# 04:59:55-134  ThreadID:23 >> Acct:1244723664 login failed, pb_error:AccountIsBan
+[L]# 05:00:00-229  ThreadID:21 >> GetOnlineNum platform summary => total:40, dist:[1:39, 2:1]
+[L]# 05:00:00-230  ThreadID:21 >> [RPC] GetOnlineNum done total=40
+[L]# 05:00:12-452  ThreadID:21 >> GetOnlineNum platform summary => total:40, dist:[1:39, 2:1]
+[L]# 05:00:12-453  ThreadID:21 >> [RPC] GetOnlineNum done total=40
+[L]# 05:00:14-510  ThreadID:1 >> ReachTimeLimit
+[W]# 05:00:14-510  ThreadID:1 >> tid:2620 is not exist.
+[W]# 05:00:51-633  ThreadID:21 >> [NetGuard] active=44/1000 pending=4 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:00:51-728  ThreadID:1 >> [Token:970] => UnityClient DisConnected. remoteIp:115.62.204.44
+[L]# 05:00:51-728  ThreadID:1 >> [RoomSys] OnTokenDisconnected: uid=0 roomId=0 -> ignore
+[L]# 05:00:53-272  ThreadID:1 >> ReachTimeLimit
+[W]# 05:00:53-273  ThreadID:1 >> tid:2631 is not exist.
+[W]# 05:01:51-628  ThreadID:23 >> [NetGuard] active=43/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,115.62.204.44:r0/v1,14.19.76.215:r0/v1
+[L]# 05:02:12-664  ThreadID:1 >> ReachTimeLimit
+[W]# 05:02:12-665  ThreadID:1 >> tid:2651 is not exist.
+[L]# 05:02:27-830  ThreadID:21 >> [Token:999] => UnityClient DisConnected. remoteIp:115.210.104.16
+[W]# 05:02:51-633  ThreadID:23 >> [NetGuard] active=42/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2,UnauthorizedCommand=2 topIps=115.210.104.16:r0/v2,218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 05:03:25-399  ThreadID:1 >> [Token:953] => UnityClient DisConnected. remoteIp:61.153.216.106
+[W]# 05:03:51-625  ThreadID:21 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,14.19.76.215:r0/v1
+[W]# 05:04:51-638  ThreadID:3 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:05:47-219  ThreadID:15 >> GetOnlineNum platform summary => total:39, dist:[1:38, 2:1]
+[L]# 05:05:47-220  ThreadID:15 >> [RPC] GetOnlineNum done total=39
+[W]# 05:05:51-632  ThreadID:18 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:06:02-448  ThreadID:15 >> GetOnlineNum platform summary => total:39, dist:[1:38, 2:1]
+[L]# 05:06:02-448  ThreadID:15 >> [RPC] GetOnlineNum done total=39
+[W]# 05:06:51-633  ThreadID:15 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:06:55-101  ThreadID:1 >> [Token:994] => UnityClient DisConnected. remoteIp:101.23.151.112
+[L]# 05:07:23-198  ThreadID:1 >> [Token:967] => UnityClient DisConnected. remoteIp:123.124.88.82
+[W]# 05:07:51-628  ThreadID:13 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:08:40-416  ThreadID:1 >> ReachTimeLimit
+[W]# 05:08:40-416  ThreadID:1 >> tid:2785 is not exist.
+[W]# 05:08:51-635  ThreadID:14 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:09:21-988  ThreadID:1 >> [Token:963] => UnityClient DisConnected. remoteIp:122.245.174.180
+[W]# 05:09:51-631  ThreadID:15 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[W]# 05:10:51-646  ThreadID:23 >> [NetGuard] active=44/1000 pending=3 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2,UnauthorizedCommand=1 topIps=111.32.118.81:r0/v1,122.245.174.180:r0/v1,14.19.76.215:r0/v1
+[W]# 05:11:51-635  ThreadID:19 >> [NetGuard] active=44/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:12:51-641  ThreadID:14 >> [NetGuard] active=44/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:13:06-745  ThreadID:1 >> [Token:986] => UnityClient DisConnected. remoteIp:113.80.1.189
+[L]# 05:13:13-573  ThreadID:1 >> [Token:989] => UnityClient DisConnected. remoteIp:122.195.76.51
+[W]# 05:13:51-635  ThreadID:16 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:14:51-650  ThreadID:23 >> [NetGuard] active=41/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:15:18-118  ThreadID:1 >> [Token:983] => UnityClient DisConnected. remoteIp:39.182.13.161
+[L]# 05:15:30-059  ThreadID:1 >> ReachTimeLimit
+[W]# 05:15:30-059  ThreadID:1 >> tid:2935 is not exist.
+[L]# 05:15:47-229  ThreadID:13 >> GetOnlineNum platform summary => total:38, dist:[1:37, 2:1]
+[L]# 05:15:47-229  ThreadID:13 >> [RPC] GetOnlineNum done total=38
+[W]# 05:15:51-644  ThreadID:3 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 05:16:43-241  ThreadID:1 >> ReachTimeLimit
+[W]# 05:16:43-242  ThreadID:1 >> tid:2955 is not exist.
+[W]# 05:16:51-641  ThreadID:23 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,14.19.76.215:r0/v1
+[W]# 05:17:51-637  ThreadID:23 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:17:55-996  ThreadID:1 >> ReachTimeLimit
+[W]# 05:17:55-996  ThreadID:1 >> tid:2988 is not exist.
+[L]# 05:18:02-883  ThreadID:1 >> ReachTimeLimit
+[W]# 05:18:02-884  ThreadID:1 >> tid:2990 is not exist.
+[L]# 05:18:17-626  ThreadID:1 >> ReachTimeLimit
+[W]# 05:18:17-626  ThreadID:1 >> tid:2995 is not exist.
+[L]# 05:18:33-080  ThreadID:1 >> [Token:966] => UnityClient DisConnected. remoteIp:112.94.213.91
+[W]# 05:18:51-651  ThreadID:18 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:18:59-090  ThreadID:16 >> Acct:714471876 login failed, pb_error:AccountPasswordError
+[L]# 05:19:43-447  ThreadID:1 >> [Token:994] => UnityClient DisConnected. remoteIp:125.80.139.253
+[W]# 05:19:51-641  ThreadID:16 >> [NetGuard] active=41/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:20:08-412  ThreadID:1 >> ReachTimeLimit
+[W]# 05:20:08-412  ThreadID:1 >> tid:3038 is not exist.
+[W]# 05:20:51-644  ThreadID:20 >> [NetGuard] active=40/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3,UnauthorizedCommand=2 topIps=116.27.13.123:r0/v2,218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:21:51-642  ThreadID:13 >> [NetGuard] active=40/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:22:51-642  ThreadID:22 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 05:23:21-466  ThreadID:1 >> [Token:999] => UnityClient DisConnected. remoteIp:61.153.216.106
+[W]# 05:23:51-658  ThreadID:3 >> [NetGuard] active=43/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=14.19.76.215:r0/v1
+[L]# 05:24:10-366  ThreadID:1 >> [Token:994] => UnityClient DisConnected. remoteIp:1.197.33.123
+[L]# 05:24:16-838  ThreadID:1 >> [Token:963] => UnityClient DisConnected. remoteIp:14.154.9.220
+[L]# 05:24:24-588  ThreadID:1 >> [Token:989] => UnityClient DisConnected. remoteIp:117.95.85.160
+[W]# 05:24:51-654  ThreadID:16 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=6 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,117.95.85.160:r0/v1,14.19.76.215:r0/v1
+[L]# 05:25:47-247  ThreadID:3 >> GetOnlineNum platform summary => total:39, dist:[1:38, 2:1]
+[L]# 05:25:47-247  ThreadID:3 >> [RPC] GetOnlineNum done total=39
+[L]# 05:25:51-373  ThreadID:21 >> [Token:987] => UnityClient DisConnected. remoteIp:1.180.187.202
+[W]# 05:25:51-645  ThreadID:21 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:26:06-775  ThreadID:8 >> [Token:976] => UnityClient DisConnected. remoteIp:171.11.25.6
+[W]# 05:26:51-656  ThreadID:17 >> [NetGuard] active=40/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:27:51-657  ThreadID:3 >> [NetGuard] active=40/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:28:47-773  ThreadID:1 >> ReachTimeLimit
+[W]# 05:28:47-774  ThreadID:1 >> tid:3164 is not exist.
+[W]# 05:28:51-648  ThreadID:8 >> [NetGuard] active=39/1000 pending=1 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:29:40-341  ThreadID:1 >> [Token:953] => UnityClient DisConnected. remoteIp:183.247.24.79
+[W]# 05:29:51-658  ThreadID:21 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 05:30:00-229  ThreadID:17 >> GetOnlineNum platform summary => total:37, dist:[1:36, 2:1]
+[L]# 05:30:00-229  ThreadID:17 >> [RPC] GetOnlineNum done total=37
+[W]# 05:30:51-652  ThreadID:17 >> [NetGuard] active=41/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:31:51-652  ThreadID:8 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:31:59-759  ThreadID:1 >> ReachTimeLimit
+[W]# 05:31:59-760  ThreadID:1 >> tid:3221 is not exist.
+[W]# 05:32:51-658  ThreadID:16 >> [NetGuard] active=43/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:33:12-336  ThreadID:1 >> ReachTimeLimit
+[W]# 05:33:12-336  ThreadID:1 >> tid:3235 is not exist.
+[L]# 05:33:15-414  ThreadID:1 >> ReachTimeLimit
+[W]# 05:33:15-414  ThreadID:1 >> tid:3236 is not exist.
+[L]# 05:33:44-812  ThreadID:1 >> ReachTimeLimit
+[W]# 05:33:44-812  ThreadID:1 >> tid:3241 is not exist.
+[W]# 05:33:51-658  ThreadID:3 >> [NetGuard] active=44/1000 pending=4 capacity=normal accepted=5 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,116.17.115.200:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:33:57-451  ThreadID:1 >> [Token:959] => UnityClient DisConnected. remoteIp:1.50.83.117
+[L]# 05:34:49-322  ThreadID:1 >> [Token:953] => UnityClient DisConnected. remoteIp:114.220.129.191
+[W]# 05:34:51-653  ThreadID:17 >> [NetGuard] active=42/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=4 topIps=218.23.45.75:r0/v1,116.17.115.200:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:35:06-033  ThreadID:1 >> ReachTimeLimit
+[W]# 05:35:06-033  ThreadID:1 >> tid:3258 is not exist.
+[W]# 05:35:10-643  ThreadID:1 >> tid:3412 is not exist.
+[L]# 05:35:13-769  ThreadID:1 >> [Token:952] => UnityClient DisConnected. remoteIp:120.244.36.179
+[L]# 05:35:43-782  ThreadID:1 >> [Token:989] => UnityClient DisConnected. remoteIp:61.163.84.195
+[L]# 05:35:47-280  ThreadID:16 >> GetOnlineNum platform summary => total:37, dist:[1:36, 2:1]
+[L]# 05:35:47-280  ThreadID:16 >> [RPC] GetOnlineNum done total=37
+[W]# 05:35:51-654  ThreadID:19 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,116.17.115.200:r0/v1,111.32.118.81:r0/v1
+[W]# 05:36:51-664  ThreadID:19 >> [NetGuard] active=41/1000 pending=4 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=116.17.115.200:r0/v1,14.19.76.215:r0/v1
+[W]# 05:37:51-663  ThreadID:3 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:38:51-667  ThreadID:3 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:38:52-055  ThreadID:1 >> ReachTimeLimit
+[W]# 05:38:52-056  ThreadID:1 >> tid:3303 is not exist.
+[L]# 05:38:56-935  ThreadID:1 >> ReachTimeLimit
+[W]# 05:38:56-936  ThreadID:1 >> tid:3310 is not exist.
+[L]# 05:39:13-751  ThreadID:1 >> [Token:957] => UnityClient DisConnected. remoteIp:114.237.121.92
+[L]# 05:39:15-829  ThreadID:1 >> [Token:974] => UnityClient DisConnected. remoteIp:223.83.98.189
+[W]# 05:39:51-660  ThreadID:17 >> [NetGuard] active=39/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:40:19-776  ThreadID:1 >> [Token:976] => UnityClient DisConnected. remoteIp:171.119.77.86
+[W]# 05:40:51-658  ThreadID:17 >> [NetGuard] active=39/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:41:51-668  ThreadID:14 >> [NetGuard] active=37/1000 pending=1 capacity=normal accepted=1 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:42:51-666  ThreadID:18 >> [NetGuard] active=38/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 05:43:43-061  ThreadID:1 >> [Token:998] => UnityClient DisConnected. remoteIp:49.68.104.226
+[W]# 05:43:51-660  ThreadID:19 >> [NetGuard] active=38/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:44:27-759  ThreadID:1 >> ReachTimeLimit
+[W]# 05:44:27-760  ThreadID:1 >> tid:3405 is not exist.
+[W]# 05:44:51-665  ThreadID:19 >> [NetGuard] active=39/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:45:47-288  ThreadID:19 >> GetOnlineNum platform summary => total:36, dist:[1:35, 2:1]
+[L]# 05:45:47-288  ThreadID:19 >> [RPC] GetOnlineNum done total=36
+[W]# 05:45:51-664  ThreadID:17 >> [NetGuard] active=39/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:46:51-671  ThreadID:17 >> [NetGuard] active=39/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:47:51-679  ThreadID:8 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:47:53-188  ThreadID:1 >> ReachTimeLimit
+[W]# 05:47:53-189  ThreadID:1 >> tid:3467 is not exist.
+[W]# 05:48:51-674  ThreadID:17 >> [NetGuard] active=39/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1
+[L]# 05:49:10-343  ThreadID:1 >> ReachTimeLimit
+[W]# 05:49:10-344  ThreadID:1 >> tid:3490 is not exist.
+[L]# 05:49:22-549  ThreadID:1 >> [Token:986] => UnityClient DisConnected. remoteIp:123.119.205.109
+[L]# 05:49:24-495  ThreadID:1 >> ReachTimeLimit
+[W]# 05:49:24-496  ThreadID:1 >> tid:3493 is not exist.
+[W]# 05:49:51-670  ThreadID:3 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=14.19.76.215:r0/v1
+[W]# 05:50:51-667  ThreadID:3 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:51:51-679  ThreadID:13 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:52:23-908  ThreadID:1 >> Acct:rr is already online.
+[L]# 05:52:23-954  ThreadID:14 >> [Token:983] => UnityClient DisConnected. remoteIp:125.80.139.253
+[W]# 05:52:51-678  ThreadID:22 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:53:02-538  ThreadID:1 >> ReachTimeLimit
+[W]# 05:53:02-538  ThreadID:1 >> tid:3544 is not exist.
+[W]# 05:53:51-675  ThreadID:21 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:54:45-537  ThreadID:1 >> ReachTimeLimit
+[W]# 05:54:45-538  ThreadID:1 >> tid:3563 is not exist.
+[W]# 05:54:51-679  ThreadID:22 >> [NetGuard] active=40/1000 pending=1 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:55:16-626  ThreadID:1 >> [Token:998] => UnityClient DisConnected. remoteIp:182.105.115.57
+[L]# 05:55:47-304  ThreadID:14 >> GetOnlineNum platform summary => total:38, dist:[1:37, 2:1]
+[L]# 05:55:47-304  ThreadID:14 >> [RPC] GetOnlineNum done total=38
+[W]# 05:55:51-672  ThreadID:22 >> [NetGuard] active=40/1000 pending=2 capacity=normal accepted=2 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=1 topIps=218.23.45.75:r0/v1
+[L]# 05:56:00-390  ThreadID:1 >> ReachTimeLimit
+[W]# 05:56:00-390  ThreadID:1 >> tid:3577 is not exist.
+[L]# 05:56:25-752  ThreadID:1 >> ReachTimeLimit
+[W]# 05:56:25-753  ThreadID:1 >> tid:3585 is not exist.
+[W]# 05:56:51-683  ThreadID:23 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=2 topIps=111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:57:42-387  ThreadID:1 >> [Token:991] => UnityClient DisConnected. remoteIp:1.197.33.123
+[W]# 05:57:51-673  ThreadID:20 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=4 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[L]# 05:58:19-797  ThreadID:21 >> GetOnlineNum platform summary => total:38, dist:[1:37, 2:1]
+[L]# 05:58:19-797  ThreadID:21 >> [RPC] GetOnlineNum done total=38
+[L]# 05:58:37-102  ThreadID:1 >> ReachTimeLimit
+[W]# 05:58:37-103  ThreadID:1 >> tid:3608 is not exist.
+[W]# 05:58:51-678  ThreadID:20 >> [NetGuard] active=41/1000 pending=3 capacity=normal accepted=3 reject=allowlist:0,blocked:0,perIp:0,rate:0,pending:0,capacity:0 violations=PreAuthTimeout=3 topIps=218.23.45.75:r0/v1,111.32.118.81:r0/v1,14.19.76.215:r0/v1
+[W]# 05:59:00-705  ThreadID:3 >> tid:3789 is not exist.
+[E]# 05:59:10-761  ThreadID:1 >> [Fatal] UnhandledException: System.NullReferenceException: Object reference not set to an instance of an object.
+   at LoginServer.NormalRoomStateLoad.LoadFail(Int32 tid) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\Endpoints\RoomSys\NormalRoom\NormalRoomStateLoad.cs:line 407
+   at PECommon.Timer.TickTimer.FinishTask(Int32 tid) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs:line 161
+   at PECommon.Timer.TickTimer.UpdateTask() in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs:line 127
+   at PECommon.ProcessLauncher`1..ctor(T server, Int32 defaultID, Boolean ignoreInput, String[] args) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\ProcessLauncher.cs:line 92
+   at Program.<Main>$(String[] args) in D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\LoginProcess.cs:line 11
+StackTrace:
+    D:\sixgod\gitproject\test\Code\SweetLibs\SweetUtils\SimpleLog\SimpleLog.cs::Void Error(System.Object, System.String, System.Object[]) Line:36
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\ProcessLauncher.cs::Void <.ctor>b__2_0(System.Object, System.UnhandledExceptionEventArgs) Line:33
+    ::Void DispatchEx(System.Runtime.StackFrameIterator ByRef, ExInfo ByRef) Line:0
+    ::Void RhThrowHwEx(UInt32, ExInfo ByRef) Line:0
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\Endpoints\RoomSys\NormalRoom\NormalRoomStateLoad.cs::Void LoadFail(Int32) Line:407
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs::Void FinishTask(Int32) Line:161
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\Timer\TickTimer.cs::Void UpdateTask() Line:127
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\PECommon\ProcessLauncher.cs::Void .ctor(T, Int32, Boolean, System.String[]) Line:92
+    D:\sixgod\gitproject\test\Code\SweetServer_IOCP\LoginServer\LoginProcess.cs::Void <Main>$(System.String[]) Line:11
