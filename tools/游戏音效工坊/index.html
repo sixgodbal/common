@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <title>声匠 · 游戏音效工坊</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- SVG 图标库 -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l11-6.8a1 1 0 0 0 0-1.7l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M5 5v14M19 6l-9 6 9 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM7 3v6h9V3M7 21v-7h10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM8 5.5H6a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5a2 2 0 0 0-2-2h-2M8.5 12h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 8.2L20 20M8.2 15.8L20 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 9v6M21.5 11v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-piano" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v9M12 4v9M16 4v9M3 13h18M6.5 4v9M14 4v9" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.2L3.8 10.7l6.1-2.1L12 2.5zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" fill="currentColor"/></symbol>
+    <symbol id="i-bass" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="14" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 8v7c0 2.2 3.6 4 8 4s8-1.8 8-4V8M8 11.5l1.5 7M16 11.5l-1.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 15a8 8 0 1 0 2-8.5L4 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.65a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.24.62.82 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-9 9-5-5zM5 19l-2.5 2.5M7.5 16.5L4 13M3.5 12.5l8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l4 6-10 11L2 10zM2 10h20M9.5 4L8 10l4 11 4-11-1.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.8L10.5 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2" fill="currentColor"/><path d="M7 21l3-6 3 2 1-4-3-3 1-4.5M13 12l4 2 1 4M5 12l3-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2.2-.9 2.2-2 0-.6-.2-1.1-.6-1.5-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.1-4-7.4-9-7.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.6" cy="11.5" r="1.25" fill="currentColor"/><circle cx="10.6" cy="7.6" r="1.25" fill="currentColor"/><circle cx="15.2" cy="8.3" r="1.25" fill="currentColor"/><circle cx="17.3" cy="12.2" r="1.25" fill="currentColor"/></symbol>
+  </svg>
+
+  <div id="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><defs><linearGradient id="lgBrand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="#121823" stroke="rgba(255,255,255,.12)"/><g fill="url(#lgBrand)"><rect x="9" y="17" width="3" height="6" rx="1.5"/><rect x="14" y="12" width="3" height="16" rx="1.5"/><rect x="19" y="8" width="3" height="24" rx="1.5"/><rect x="24" y="13" width="3" height="14" rx="1.5"/><rect x="29" y="17" width="3" height="6" rx="1.5"/></g></svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-name">声匠 <span>SFX FORGE</span></div>
+          <div class="brand-sub">游戏音效工坊</div>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="播放控制">
+        <button id="btnHome" class="icon-btn" title="回到开头 (Home)" aria-label="回到开头"><svg class="ico"><use href="#i-home"/></svg></button>
+        <button id="btnPlay" class="play-btn" title="播放 / 停止 (Space)" aria-label="播放或停止">
+          <svg class="ico ico-play"><use href="#i-play"/></svg>
+          <svg class="ico ico-stop"><use href="#i-stop"/></svg>
+        </button>
+        <button id="btnLoop" class="icon-btn toggle-btn" title="循环播放 (L)" aria-label="循环播放"><svg class="ico"><use href="#i-loop"/></svg></button>
+        <div class="timecode" aria-live="off">
+          <span id="timeNow">0:00.000</span><span class="time-sep">/</span><span id="timeTotal">0:01.800</span>
+        </div>
+        <label class="bpm-box" title="速度：影响节拍网格与延迟时间"><span>BPM</span><input id="bpmInput" type="number" min="40" max="240" step="1" value="120" aria-label="BPM"></label>
+      </div>
+
+      <div class="top-actions">
+        <div class="btn-group">
+          <button id="btnUndo" class="icon-btn" title="撤销 (Ctrl+Z)" aria-label="撤销"><svg class="ico"><use href="#i-undo"/></svg></button>
+          <button id="btnRedo" class="icon-btn" title="重做 (Ctrl+Y)" aria-label="重做"><svg class="ico"><use href="#i-redo"/></svg></button>
+        </div>
+        <button id="btnSettings" class="ghost-btn" title="设置：选择界面背景颜色"><svg class="ico"><use href="#i-settings"/></svg><span>设置</span></button>
+        <button id="btnSave" class="ghost-btn" title="保存工程文件 (.sfxproj)，方便下次继续编辑 (Ctrl+S)"><svg class="ico"><use href="#i-save"/></svg><span>保存</span></button>
+        <button id="btnOpen" class="ghost-btn" title="打开之前保存的工程文件"><svg class="ico"><use href="#i-folder"/></svg><span>打开</span></button>
+        <button id="btnExport" class="primary-btn" title="混缩并导出为 WAV 音频"><svg class="ico"><use href="#i-download"/></svg><span>导出 WAV</span></button>
+      </div>
+    </header>
+
+    <!-- 工作区 -->
+    <main class="workspace">
+      <!-- 乐器库 -->
+      <aside class="library" aria-label="乐器库">
+        <div class="lib-head">
+          <div>
+            <h2>乐器库</h2>
+            <p>点 <b>＋</b> 新建音轨，点 ▶ 试听</p>
+          </div>
+          <span class="count-badge" id="libCount">124</span>
+        </div>
+        <div class="search-box">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <input id="libSearch" type="search" placeholder="搜索：激光、魔法、贝斯…" autocomplete="off" aria-label="搜索音色">
+        </div>
+        <div class="cat-row" id="catRow" role="tablist" aria-label="音效分类"></div>
+        <div class="user-panel" id="userPanel" hidden><div id="userPanelBody"></div></div>
+        <div class="inst-list" id="instList"></div>
+        <div class="lib-foot">
+          <button id="btnImportAudio" class="import-btn" title="也可以把音频文件直接拖进窗口">
+            <svg class="ico"><use href="#i-upload"/></svg>
+            <span>导入音频素材</span>
+            <em>WAV / MP3 / OGG</em>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 舞台：时间线 + 编辑器 -->
+      <section class="stage">
+        <section class="timeline-panel" id="timelinePanel" aria-label="音轨时间线">
+          <div class="panel-bar timeline-bar">
+            <div class="panel-title"><span class="dot"></span>音轨时间线<span class="hint">拖拽移动片段 · 拖动右缘调长度</span></div>
+            <div class="bar-tools">
+              <label class="check-inline" title="拖动片段 / 新建音符 / 移动音符时吸附到网格"><input type="checkbox" id="snapToggle" checked><span>吸附</span></label>
+              <div class="zoom-box" title="时间线缩放">
+                <svg class="ico"><use href="#i-zoom-out"/></svg>
+                <input id="zoomRange" type="range" min="80" max="420" step="10" value="160" aria-label="时间线缩放">
+                <svg class="ico"><use href="#i-zoom-in"/></svg>
+              </div>
+              <button id="btnAddInstrument" class="mini-btn accent" title="用当前选中的乐器新建一条音轨"><svg class="ico"><use href="#i-plus"/></svg><span>乐器轨</span></button>
+            </div>
+          </div>
+          <div class="timeline-body">
+            <div class="track-headers" id="trackHeaders">
+              <div class="headers-spacer"></div>
+              <div id="trackHeadersInner"></div>
+            </div>
+            <div class="timeline-right">
+              <div class="ruler-viewport" id="rulerViewport">
+                <div class="ruler-content" id="rulerContent">
+                  <canvas id="rulerCanvas"></canvas>
+                  <div id="rulerPlayhead" class="ruler-playhead"></div>
+                </div>
+              </div>
+              <div class="lanes-scroll" id="lanesScroll">
+                <div class="lanes-sizer" id="lanesSizer">
+                  <canvas id="timelineCanvas"></canvas>
+                  <div id="lanesPlayhead" class="lanes-playhead"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="editor-panel" id="editorPanel" aria-label="片段编辑器">
+          <div class="panel-bar editor-bar" id="editorBar"></div>
+          <div class="editor-body" id="editorBody"></div>
+        </section>
+      </section>
+
+      <!-- 右侧属性面板 -->
+      <aside class="inspector" id="inspector" aria-label="属性面板">
+        <div class="inspector-inner" id="inspectorInner">
+          <section class="insp-section">
+            <div class="insp-title">选中音轨 <span class="type-chip" id="inspTypeChip">音频轨</span></div>
+            <div class="insp-empty" id="inspTrackEmpty">未选中音轨</div>
+            <div id="inspTrackFields">
+              <label class="field"><span>名称</span><input id="inpTrackName" class="text-input" type="text" maxlength="28" autocomplete="off"></label>
+              <div class="field-row"><span>音量</span><input id="rngTrackVol" type="range" min="0" max="200" step="1"><output id="outTrackVol">100%</output></div>
+              <div class="field-row"><span>声像</span><input id="rngTrackPan" type="range" min="-100" max="100" step="1"><output id="outTrackPan">居中</output></div>
+              <div class="insp-btn-row">
+                <button id="btnMuteInsp" class="ghost-sm" type="button">静音</button>
+                <button id="btnSoloInsp" class="ghost-sm" type="button">独奏</button>
+                <button id="btnDeleteTrack" class="ghost-sm danger" type="button">删除音轨</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="insp-section">
+            <div class="insp-title">片段属性 <span class="soft-chip" id="inspClipChip">音频</span></div>
+            <div class="insp-empty" id="inspClipEmpty">未选中片段</div>
+            <div id="inspClipFields">
+              <label class="field"><span>名称</span><input id="inpClipName" class="text-input" type="text" maxlength="36" autocomplete="off"></label>
+              <label class="field" id="inspInstrumentRow"><span>音色</span><select id="selClipInstrument" class="select-input"></select></label>
+              <div class="field-row"><span>起点</span><input id="inpClipStart" class="num-input" type="number" step="0.01" min="0"><em>秒</em></div>
+              <div class="field-row" id="inspClipLenRow"><span>长度</span><input id="inpClipDur" class="num-input" type="number" step="0.05" min="0.25" max="16"><em>秒</em></div>
+              <div class="field-row"><span>增益</span><input id="rngClipGain" type="range" min="0" max="200" step="1"><output id="outClipGain">100%</output></div>
+              <div class="two-fields" id="inspFadeRows">
+                <label><span>淡入</span><input id="inpFadeIn" class="num-input" type="number" step="0.01" min="0"><em>s</em></label>
+                <label><span>淡出</span><input id="inpFadeOut" class="num-input" type="number" step="0.01" min="0"><em>s</em></label>
+              </div>
+              <div class="audio-process" id="inspAudioProcess">
+                <div class="sub-label">变调（半音，会同时改变时长）</div>
+                <div class="pitch-row">
+                  <input id="inpPitch" class="num-input" type="number" value="-2" min="-12" max="12" step="1">
+                  <button id="btnApplyPitch" class="ghost-sm" type="button">应用变调</button>
+                </div>
+              </div>
+              <div class="insp-btn-row">
+                <button id="btnDuplicateClip" class="ghost-sm" type="button">复制片段</button>
+                <button id="btnDeleteClip" class="ghost-sm danger" type="button">删除片段</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="insp-section">
+            <div class="insp-title">母带与空间感 <span class="soft-chip">实时</span></div>
+            <div class="field-row"><span>主音量</span><input id="rngMasterGain" type="range" min="0" max="150" step="1"><output id="outMasterGain">100%</output></div>
+            <div class="field-row"><span>混响</span><input id="rngReverb" type="range" min="0" max="100" step="1"><output id="outReverb">0%</output></div>
+            <div class="field-row"><span>延迟量</span><input id="rngDelayMix" type="range" min="0" max="100" step="1"><output id="outDelayMix">0%</output></div>
+            <label class="field"><span>延迟节拍</span><select id="selDelayDiv" class="select-input">
+              <option value="0.25">1/16 拍</option>
+              <option value="0.5">1/8 拍</option>
+              <option value="0.75">1/8 附点</option>
+              <option value="1" selected>1/4 拍</option>
+              <option value="1.5">1/4 附点</option>
+              <option value="2">1/2 拍</option>
+            </select></label>
+            <div class="field-row"><span>延迟反馈</span><input id="rngDelayFb" type="range" min="0" max="80" step="1"><output id="outDelayFb">35%</output></div>
+            <div class="fx-note">混响 / 延迟会自动延长尾音；导出时默认裁掉尾部静音。</div>
+          </section>
+
+          <section class="insp-section tips">
+            <div class="insp-title">快捷操作</div>
+            <div class="shortcut-grid">
+              <span><kbd>Space</kbd> 播放 / 停止</span>
+              <span><kbd>L</kbd> 循环</span>
+              <span><kbd>Del</kbd> 删除选区 / 音符</span>
+              <span><kbd>Home</kbd> 回到开头</span>
+              <span><kbd>Ctrl+Z</kbd> 撤销</span>
+              <span><kbd>Ctrl+S</kbd> 保存工程</span>
+            </div>
+            <button id="btnResetDemo" class="text-link-btn" type="button" title="丢弃当前工程，重新载入原始示例音频"><svg class="ico"><use href="#i-reset"/></svg>重新载入示例音频</button>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left"><span class="status-dot" id="statusDot"></span><span id="statusMode">就绪</span><span class="status-sep">·</span><span id="statusInfo">1 条音轨 · 1.80 s</span></div>
+      <div class="status-right"><span id="statusSave">自动保存草稿</span></div>
+    </footer>
+  </div>
+
+  <!-- 拖放遮罩 -->
+  <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+    <div class="drop-card">
+      <svg class="ico"><use href="#i-upload"/></svg>
+      <strong>松开鼠标导入</strong>
+      <span>音频文件会作为新音轨加入；.sfxproj 会打开为工程</span>
+    </div>
+  </div>
+
+  <!-- 导出弹窗 -->
+  <div class="modal-backdrop" id="exportModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="exportTitle">导出 WAV</h3>
+          <p>把时间线上所有未静音的音轨混缩成一个游戏可直接使用的 WAV 文件。</p>
+        </div>
+        <button id="btnCloseExport" class="icon-btn" type="button" aria-label="关闭"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="form-grid">
+        <label class="modal-field span-2"><span>文件名</span><div class="suffix-input"><input id="expName" type="text" maxlength="64" autocomplete="off"><em>.wav</em></div></label>
+        <label class="modal-field"><span>采样率</span><select id="expRate" class="select-input">
+          <option value="44100" selected>44,100 Hz（游戏常用）</option>
+          <option value="48000">48,000 Hz</option>
+          <option value="22050">22,050 Hz（更小体积）</option>
+        </select></label>
+        <label class="modal-field"><span>位深</span><select id="expBits" class="select-input">
+          <option value="16" selected>16-bit PCM（推荐）</option>
+          <option value="24">24-bit PCM</option>
+        </select></label>
+        <label class="modal-field"><span>声道</span><select id="expChannels" class="select-input">
+          <option value="stereo" selected>立体声（保留声像 / 空间感）</option>
+          <option value="mono">单声道（3D 定位音效常用）</option>
+        </select></label>
+      </div>
+      <div class="check-row">
+        <label><input type="checkbox" id="expNormalize" checked><span>峰值归一化到 -1 dBFS</span></label>
+        <label><input type="checkbox" id="expTrim" checked><span>裁掉尾部静音</span></label>
+      </div>
+      <div class="export-stats" id="expStats"></div>
+      <div class="modal-actions">
+        <button id="btnPreviewExport" class="ghost-btn" type="button"><svg class="ico"><use href="#i-play"/></svg><span>试听成品</span></button>
+        <span class="spacer"></span>
+        <button id="btnCancelExport" class="ghost-btn" type="button">取消</button>
+        <button id="btnDoExport" class="primary-btn" type="button"><svg class="ico"><use href="#i-download"/></svg><span>导出 WAV</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="settingsTitle">设置</h3>
+          <p>外观设置会自动保存在本机浏览器中，不影响工程文件。</p>
+        </div>
+        <button id="btnCloseSettings" class="icon-btn" type="button" aria-label="关闭设置"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="settings-section">
+        <div class="settings-label"><span>背景颜色</span><span class="soft-chip" id="settingsThemeName">纯白 · 默认</span></div>
+        <p class="settings-desc">选择工作区的底色，面板、时间线、波形编辑器和钢琴卷帘会一起换色。默认是「纯白」。</p>
+        <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="背景颜色"></div>
+      </div>
+      <div class="settings-section settings-about">
+        <div class="settings-label"><span>说明</span></div>
+        <p class="settings-desc">背景颜色只影响界面外观，不会写入工程，也不会改变导出的音频。换回深色可以选「深空黑（原版）」；设置会立即生效并记住你的选择。</p>
+      </div>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button id="btnCloseSettings2" class="primary-btn" type="button"><svg class="ico"><use href="#i-check"/></svg><span>完成</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <input type="file" id="fileAudio" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a" multiple hidden>
+  <input type="file" id="fileProject" accept=".sfxproj,.json,application/json" hidden>
+  <input type="file" id="dirInput" webkitdirectory multiple hidden>
+
+  <script src="assets/original-audio.js"></script>
+  <script src="js/synth-engine.js"></script>
+  <script src="js/sfx-presets.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

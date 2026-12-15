@@ -44,3 +44,9 @@ C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.deps.json
 C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.runtimeconfig.json
 C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.dll
 C:\Users\elex\AppData\Local\Temp\opencode\shapebuild\ShapeEditor.pdb
+C:\Users\elex\AppData\Local\Temp\opencode\ShapeEditorCheck\Config.txt
+C:\Users\elex\AppData\Local\Temp\opencode\ShapeEditorCheck\ShapeEditor.exe
+C:\Users\elex\AppData\Local\Temp\opencode\ShapeEditorCheck\ShapeEditor.deps.json
+C:\Users\elex\AppData\Local\Temp\opencode\ShapeEditorCheck\ShapeEditor.runtimeconfig.json
+C:\Users\elex\AppData\Local\Temp\opencode\ShapeEditorCheck\ShapeEditor.dll
+C:\Users\elex\AppData\Local\Temp\opencode\ShapeEditorCheck\ShapeEditor.pdb
