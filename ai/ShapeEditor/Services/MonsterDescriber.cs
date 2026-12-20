@@ -113,7 +113,10 @@ public static class MonsterDescriber
 
         if (ConfigRecord.Params(param).TryGetValue("shape", out string shapeText))
         {
-            lines.Add(DescribeShapeLine(ConfigRecord.ParseInt(shapeText), data));
+            foreach (int shapeId in ConfigRecord.Ids(shapeText, ','))
+            {
+                lines.Add(DescribeShapeLine(shapeId, data));
+            }
         }
 
         return lines;

@@ -139,3 +139,19 @@
 [2026-12-13T07:21:19.981Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
 [2026-12-13T07:21:20.614Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
 [2026-12-13T07:21:20.713Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-14T14:20:46.093Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-15T00:58:29.391Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-15T14:32:11.916Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-16T14:19:17.588Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-18T00:11:32.746Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-18T12:52:54.171Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-19T00:05:28.901Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-19T08:32:24.767Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=1024x1024 response_format=b64_json image=no refs=0 prompt_len=253 dropped=n
+[2026-12-19T08:32:41.670Z] image ok model=doubao-seedream-5-5-261028 size=1024x1024 images=1
+[2026-12-19T08:36:49.858Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=1024x1024 response_format=b64_json image=no refs=0 prompt_len=309 dropped=n
+[2026-12-19T08:37:08.930Z] image ok model=doubao-seedream-5-5-261028 size=1024x1024 images=1
+[2026-12-20T00:20:28.804Z] ark image proxy 1.0.0 listening on http://127.0.0.1:8790 -> https://ark.cn-beijing.volces.com/api/v3
+[2026-12-20T14:13:21.618Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=1 prompt_len=784 dropped=n,images
+[2026-12-20T14:13:36.196Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1
+[2026-12-20T14:16:03.810Z] image request from=127.0.0.1 model=doubao-seedream-5-5-261028->doubao-seedream-5-5-261028 size=2K response_format=b64_json image=no refs=2 prompt_len=427 dropped=n,images
+[2026-12-20T14:16:26.493Z] image ok model=doubao-seedream-5-5-261028 size=2K images=1

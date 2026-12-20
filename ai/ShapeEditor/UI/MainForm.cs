@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -39,6 +40,24 @@ public partial class MainForm : Form
         ReloadAssets();
     }
 
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        CenterOnPrimaryScreen();
+    }
+
+    /// 居中到主屏工作区并保证窗口完整可见。
+    /// 默认的 CenterScreen 以鼠标所在屏幕为准，鼠标位于远程软件的虚拟显示器等不可见或较窄的屏幕时，窗口会跑到屏幕外。
+    private void CenterOnPrimaryScreen()
+    {
+        Rectangle area = Screen.PrimaryScreen.WorkingArea;
+        int width = Math.Max(MinimumSize.Width, Math.Min(Width, area.Width));
+        int height = Math.Max(MinimumSize.Height, Math.Min(Height, area.Height));
+        int x = area.X + Math.Max(0, (area.Width - width) / 2);
+        int y = area.Y + Math.Max(0, (area.Height - height) / 2);
+        Bounds = new Rectangle(x, y, width, height);
+    }
+
     private void WireEvents()
     {
         menuSettingsItem.Click += (_, _) => OpenSettings();
@@ -46,6 +65,8 @@ public partial class MainForm : Form
         btnBrowseConfig.Click += (_, _) => BrowseFolder(txtConfigDir);
         btnReload.Click += (_, _) => ReloadAssets();
         monsterPanel.RefreshRequested += (_, _) => ReloadAssets();
+        levelPanel.RefreshRequested += (_, _) => ReloadAssets();
+        snakePanel.RefreshRequested += (_, _) => ReloadAssets();
         skillPanel.RefreshRequested += (_, _) => ReloadAssets();
         explorePanel.RefreshRequested += (_, _) => ReloadAssets();
         explorePanel.SaveRequested += (_, _) => SaveExploreSettings();
@@ -64,8 +85,9 @@ public partial class MainForm : Form
         lstMark.SelectedIndexChanged += (_, _) =>
         {
             RefreshSelectionLabels();
-            RefreshMarkPreview();
+            RefreshMarkPreviewIfVisible();
         };
+        tabMain.SelectedIndexChanged += (_, _) => RefreshMarkPreviewIfVisible();
         lstFly.SelectedIndexChanged += (_, _) => RefreshSelectionLabels();
     }
 
@@ -168,7 +190,10 @@ public partial class MainForm : Form
         sprites = new SpriteLookup(paths);
         grid.Sprites = sprites;
         MonsterData monsterData = LoadMonsterData(paths, warnings);
+        LevelData levelData = LoadLevelData(paths, warnings);
         monsterPanel.Bind(paths, sprites, monsterData);
+        levelPanel.Bind(paths, sprites, monsterData, levelData);
+        snakePanel.Bind(paths, sprites, monsterData, LoadSnakeBodies(paths, warnings));
         skillPanel.Bind(paths, sprites, monsterData);
         AddWarning(warnings, explorePanel.Bind(paths, settings));
 
@@ -178,7 +203,7 @@ public partial class MainForm : Form
         shapeDescriptions = ShapeDescriptionLoader.Load(paths.ShapeConfigXlsx, out string descriptionWarning);
         RefreshFileList(null);
         RefreshSelectionLabels();
-        RefreshMarkPreview();
+        RefreshMarkPreviewIfVisible();
 
         if (Directory.Exists(unityDir) && !Directory.Exists(paths.AssetRoot))
         {
@@ -225,6 +250,42 @@ public partial class MainForm : Form
         catch (Exception ex)
         {
             warnings.Add("读取配置表失败: " + ex.Message);
+            return null;
+        }
+    }
+
+    private static List<Dictionary<string, string>> LoadSnakeBodies(AssetPaths paths, List<string> warnings)
+    {
+        if (!Directory.Exists(paths.ConfigTableDir))
+        {
+            return null;
+        }
+
+        try
+        {
+            return ConfigTableReader.Read(paths.SnakeBodyXlsx);
+        }
+        catch (Exception ex)
+        {
+            warnings.Add("读取蛇身配置失败: " + ex.Message);
+            return null;
+        }
+    }
+
+    private static LevelData LoadLevelData(AssetPaths paths, List<string> warnings)
+    {
+        if (!Directory.Exists(paths.ConfigTableDir))
+        {
+            return null;
+        }
+
+        try
+        {
+            return LevelDataLoader.Load(paths);
+        }
+        catch (Exception ex)
+        {
+            warnings.Add("读取关卡配置失败: " + ex.Message);
             return null;
         }
     }
@@ -432,6 +493,15 @@ public partial class MainForm : Form
         lblShapeCurrent.Text = "当前: " + (lstShapeType.SelectedItem is ShapeType shapeType ? shapeType.ToString() : ShapeType.None.ToString());
         lblMarkCurrent.Text = "当前: " + (lstMark.SelectedItem is MarkOption mark ? mark.Name : DefaultMarkId.ToString());
         lblFlyCurrent.Text = "当前: " + (lstFly.SelectedItem is FlyOption fly ? fly.ToString() : DefaultFlyId.ToString());
+    }
+
+    /// 预警贴图需要扫描整个 Assets 的 .meta 文件，较慢，所以只在阵型页签可见时才加载，避免拖慢启动。
+    private void RefreshMarkPreviewIfVisible()
+    {
+        if (tabMain.SelectedTab == tabShape)
+        {
+            RefreshMarkPreview();
+        }
     }
 
     private void RefreshMarkPreview()

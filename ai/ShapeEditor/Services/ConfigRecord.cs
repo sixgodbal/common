@@ -30,8 +30,13 @@ public static class ConfigRecord
     /// 解析 "1|2|3" 形式的 ID 列表。
     public static List<int> Ids(string text)
     {
+        return Ids(text, '|');
+    }
+
+    public static List<int> Ids(string text, char separator)
+    {
         return (text ?? string.Empty)
-            .Split('|')
+            .Split(separator)
             .Where(part => !string.IsNullOrWhiteSpace(part))
             .Select(ParseInt)
             .Where(id => id != 0)

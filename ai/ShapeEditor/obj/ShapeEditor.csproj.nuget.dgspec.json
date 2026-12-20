@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeEditor.csproj": {}
+    "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeEditor.csproj": {}
   },
   "projects": {
-    "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj": {
+    "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj": {
       "version": "0.0.0",
       "restore": {
-        "projectUniqueName": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj",
+        "projectUniqueName": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj",
         "projectName": "Assembly-CSharp",
-        "projectPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj",
-        "packagesPath": "C:\\Users\\elex\\.nuget\\packages\\",
-        "outputPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\obj\\",
+        "projectPath": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj",
+        "packagesPath": "C:\\Users\\bj178\\.nuget\\packages\\",
+        "outputPath": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeData\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\elex\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\bj178\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -44,7 +40,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net9.0": {
@@ -65,25 +61,21 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeEditor.csproj": {
+    "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeEditor.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
+        "projectUniqueName": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
         "projectName": "ShapeEditor",
-        "projectPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
-        "packagesPath": "C:\\Users\\elex\\.nuget\\packages\\",
-        "outputPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\obj\\",
+        "projectPath": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
+        "packagesPath": "C:\\Users\\bj178\\.nuget\\packages\\",
+        "outputPath": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\elex\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\bj178\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -97,8 +89,8 @@
           "net9.0-windows7.0": {
             "targetAlias": "net9.0-windows",
             "projectReferences": {
-              "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj": {
-                "projectPath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj"
+              "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj": {
+                "projectPath": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeData\\ShapeData.csproj"
               }
             }
           }
@@ -113,7 +105,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.200"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net9.0-windows7.0": {
@@ -143,7 +135,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

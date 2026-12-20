@@ -39,9 +39,13 @@ public partial class MainForm
     private ToolStripStatusLabel lblStatus;
     private TabControl tabMain;
     private TabPage tabMonster;
+    private TabPage tabLevel;
+    private TabPage tabSnake;
     private TabPage tabShape;
     private TabPage tabSkill;
     private MonsterPanel monsterPanel;
+    private LevelPanel levelPanel;
+    private SnakeBodyPanel snakePanel;
     private SkillPanel skillPanel;
     private MenuStrip menuStrip;
     private ToolStripMenuItem menuSettings;
@@ -89,9 +93,13 @@ public partial class MainForm
         this.lblStatus = new ToolStripStatusLabel();
         this.tabMain = new TabControl();
         this.tabMonster = new TabPage("怪物");
+        this.tabLevel = new TabPage("关卡");
+        this.tabSnake = new TabPage("蛇身");
         this.tabSkill = new TabPage("技能池");
         this.tabShape = new TabPage("阵型");
         this.monsterPanel = new MonsterPanel();
+        this.levelPanel = new LevelPanel();
+        this.snakePanel = new SnakeBodyPanel();
         this.skillPanel = new SkillPanel();
         this.menuStrip = new MenuStrip();
         this.menuSettings = new ToolStripMenuItem("设置");
@@ -211,7 +219,7 @@ public partial class MainForm
 
         this.Text = "阵型编辑器";
         this.Font = new Font("Microsoft YaHei UI", 9F);
-        this.StartPosition = FormStartPosition.CenterScreen;
+        this.StartPosition = FormStartPosition.Manual;
         this.ClientSize = new Size(1280, 820);
         this.MinimumSize = new Size(1000, 640);
         this.tabMain.Dock = DockStyle.Fill;
@@ -223,11 +231,17 @@ public partial class MainForm
         this.tabMapDrop.Controls.Add(this.lblMapDrop);
         this.tabNumeric.Controls.Add(this.numericTabs);
         this.tabMain.TabPages.Add(this.tabMonster);
+        this.tabMain.TabPages.Add(this.tabLevel);
+        this.tabMain.TabPages.Add(this.tabSnake);
         this.tabMain.TabPages.Add(this.tabSkill);
         this.tabMain.TabPages.Add(this.tabNumeric);
         this.tabMain.TabPages.Add(this.tabShape);
         this.monsterPanel.Dock = DockStyle.Fill;
         this.tabMonster.Controls.Add(this.monsterPanel);
+        this.levelPanel.Dock = DockStyle.Fill;
+        this.tabLevel.Controls.Add(this.levelPanel);
+        this.snakePanel.Dock = DockStyle.Fill;
+        this.tabSnake.Controls.Add(this.snakePanel);
         this.skillPanel.Dock = DockStyle.Fill;
         this.tabSkill.Controls.Add(this.skillPanel);
         this.tabShape.Controls.Add(this.grid);

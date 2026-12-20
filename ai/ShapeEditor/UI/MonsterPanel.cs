@@ -17,11 +17,8 @@ public sealed class MonsterPanel : UserControl
     private readonly ComboBox kindBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly TextBox searchBox = new TextBox();
     private readonly ListView list = new ListView();
-    private readonly TextBox detailBox = new TextBox();
-    private readonly ComboBox shapeBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
-    private readonly ShapeDisplay shapeDisplay = new ShapeDisplay();
+    private readonly MonsterDetailView detailView = new MonsterDetailView { Dock = DockStyle.Fill };
     private readonly Label statusLabel = new Label();
-    private readonly Dictionary<string, int> shapeChoices = new Dictionary<string, int>();
 
     private AssetPaths paths;
     private MonsterData data;
@@ -38,7 +35,7 @@ public sealed class MonsterPanel : UserControl
     {
         paths = assetPaths;
         data = monsterData;
-        shapeDisplay.Bind(assetPaths, sprites, monsterData);
+        detailView.Bind(assetPaths, sprites, monsterData);
         if (data == null)
         {
             SetStatus("未加载怪物配置");
@@ -90,41 +87,12 @@ public sealed class MonsterPanel : UserControl
         list.Columns.Add("技能数", 60);
         list.SelectedIndexChanged += (_, _) => ShowSelected();
 
-        detailBox.Multiline = true;
-        detailBox.ReadOnly = true;
-        detailBox.ScrollBars = ScrollBars.Vertical;
-        detailBox.Dock = DockStyle.Fill;
-
-        shapeBox.SelectedIndexChanged += (_, _) => ShowSelectedShape();
-        shapeDisplay.Dock = DockStyle.Fill;
-
-        TableLayoutPanel shapeSelector = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
-        shapeSelector.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        shapeSelector.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        shapeBox.Dock = DockStyle.Fill;
-        shapeSelector.Controls.Add(NewLabel("阵型"), 0, 0);
-        shapeSelector.Controls.Add(shapeBox, 1, 0);
-
-        TableLayoutPanel shapePanel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
-        shapePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        shapePanel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        shapePanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        shapePanel.Controls.Add(shapeSelector, 0, 0);
-        shapePanel.Controls.Add(shapeDisplay, 0, 1);
-
-        TableLayoutPanel rightPanel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
-        rightPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        rightPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
-        rightPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
-        rightPanel.Controls.Add(detailBox, 0, 0);
-        rightPanel.Controls.Add(shapePanel, 0, 1);
-
         TableLayoutPanel root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 480F));
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         root.Controls.Add(list, 0, 0);
-        root.Controls.Add(rightPanel, 1, 0);
+        root.Controls.Add(detailView, 1, 0);
 
         Controls.Add(root);
         Controls.Add(statusLabel);
@@ -198,62 +166,11 @@ public sealed class MonsterPanel : UserControl
     {
         if (data == null || list.SelectedItems.Count == 0)
         {
-            detailBox.Text = "在左侧选择一个怪物查看详情";
-            UpdateShapes(null);
+            detailView.ShowText("在左侧选择一个怪物查看详情");
             return;
         }
 
-        Dictionary<string, string> monster = (Dictionary<string, string>)list.SelectedItems[0].Tag;
-        detailBox.Text = MonsterDescriber.Describe(monster, data);
-        detailBox.SelectionStart = 0;
-        UpdateShapes(monster);
-    }
-
-    private void UpdateShapes(Dictionary<string, string> monster)
-    {
-        shapeChoices.Clear();
-        shapeBox.Items.Clear();
-        if (monster != null)
-        {
-            foreach (int skillId in ConfigRecord.Ids(monster.Text("skills")))
-            {
-                if (!data.Skills.TryGetValue(skillId, out Dictionary<string, string> skill))
-                {
-                    continue;
-                }
-
-                if (!ConfigRecord.Params(skill.Text("param")).TryGetValue("shape", out string shapeText))
-                {
-                    continue;
-                }
-
-                int shapeId = ConfigRecord.ParseInt(shapeText);
-                string label = $"{skillId} {ConfigRecord.Show(skill.Text("name"))} → 阵型 {shapeId}";
-                shapeChoices[label] = shapeId;
-                shapeBox.Items.Add(label);
-            }
-        }
-
-        if (shapeBox.Items.Count > 0)
-        {
-            shapeBox.SelectedIndex = 0;
-            ShowSelectedShape();
-            return;
-        }
-
-        shapeDisplay.HideShape(monster == null ? string.Empty : "该怪物没有阵型技能");
-    }
-
-    private void ShowSelectedShape()
-    {
-        if (shapeChoices.TryGetValue(shapeBox.Text, out int shapeId))
-        {
-            shapeDisplay.ShowShape(shapeId);
-        }
-        else
-        {
-            shapeDisplay.HideShape(string.Empty);
-        }
+        detailView.ShowMonster((Dictionary<string, string>)list.SelectedItems[0].Tag);
     }
 
     private void SetStatus(string text)

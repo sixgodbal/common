@@ -29,6 +29,12 @@ public sealed class AssetPaths
 
     public string ShapeConfigXlsx => Under(ConfigTableDir, "Battle", "Shape.xlsx");
 
+    public string LevelXlsx => Under(ConfigTableDir, "Battle", "Level.xlsx");
+
+    public string SpawnerXlsx => Under(ConfigTableDir, "Battle", "Spawner.xlsx");
+
+    public string SnakeBodyXlsx => Under(ConfigTableDir, "Battle", "SnakeBody.xlsx");
+
     public string BossXlsx => Under(ConfigTableDir, "Boss.xlsx");
 
     public string SkillXlsx => Under(ConfigTableDir, "Skill.xlsx");
