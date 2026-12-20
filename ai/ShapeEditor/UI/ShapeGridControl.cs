@@ -17,7 +17,7 @@ public sealed class ShapeGridControl : ScrollableControl
     private const float IconRatio = 0.84f;
     private const float LabelRatio = 0.16f;
 
-    private static readonly Color CellColor = Color.FromArgb(135, 255, 255, 255);
+    private static readonly Color CellColor = Color.FromArgb(220, 224, 230);
     private static readonly Color TypeLabelColor = Color.FromArgb(26, 31, 36);
     private static readonly Color PowerLabelColor = Color.FromArgb(102, 41, 3);
     private static readonly Color DelayLabelColor = Color.FromArgb(128, 51, 41);
@@ -35,7 +35,7 @@ public sealed class ShapeGridControl : ScrollableControl
         DoubleBuffered = true;
         AutoScroll = true;
         ResizeRedraw = true;
-        BackColor = Color.FromArgb(40, 44, 52);
+        BackColor = Color.White;
         Cells = new ShapeCell[8, 8];
         UpdateScrollSize();
     }

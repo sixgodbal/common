@@ -10,7 +10,7 @@ public static class BackgroundTheme
 {
     public static Color Default => SystemColors.Control;
 
-    public static Color DefaultShape => Color.FromArgb(40, 44, 52);
+    public static Color DefaultShape => Color.White;
 
     public static Color? Parse(string text)
     {
