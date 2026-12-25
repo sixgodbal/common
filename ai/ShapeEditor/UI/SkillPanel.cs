@@ -17,7 +17,7 @@ public sealed class SkillPanel : UserControl
     private readonly TextBox searchBox = new TextBox();
     private readonly ListView list = new ListView();
     private readonly TextBox detailBox = new TextBox();
-    private readonly ShapeDisplay shapeDisplay = new ShapeDisplay();
+    private readonly ShapeViewer shapeViewer = new ShapeViewer();
     private readonly Label statusLabel = new Label();
 
     private AssetPaths paths;
@@ -35,7 +35,7 @@ public sealed class SkillPanel : UserControl
     {
         paths = assetPaths;
         data = monsterData;
-        shapeDisplay.Bind(assetPaths, sprites, monsterData);
+        shapeViewer.Bind(assetPaths, sprites, monsterData);
         FillTypes();
         if (data == null)
         {
@@ -93,14 +93,14 @@ public sealed class SkillPanel : UserControl
         detailBox.ScrollBars = ScrollBars.Vertical;
         detailBox.Dock = DockStyle.Fill;
 
-        shapeDisplay.Dock = DockStyle.Fill;
+        shapeViewer.Dock = DockStyle.Fill;
 
         TableLayoutPanel rightPanel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
         rightPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         rightPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
         rightPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
         rightPanel.Controls.Add(detailBox, 0, 0);
-        rightPanel.Controls.Add(shapeDisplay, 0, 1);
+        rightPanel.Controls.Add(shapeViewer, 0, 1);
 
         TableLayoutPanel root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 560F));
@@ -165,12 +165,12 @@ public sealed class SkillPanel : UserControl
                     continue;
                 }
 
-                int shapeId = ShapeIdOf(skill);
+                List<int> shapeIds = ShapeIdsOf(skill);
                 ListViewItem item = new ListViewItem(skill.Int("ID").ToString()) { Tag = skill };
                 item.SubItems.Add(ConfigRecord.Show(skill.Text("name")));
                 item.SubItems.Add(typeName);
                 item.SubItems.Add(ConfigRecord.Show(skill.Text("cd")));
-                item.SubItems.Add(shapeId == 0 ? "无" : shapeId.ToString());
+                item.SubItems.Add(shapeIds.Count == 0 ? "无" : string.Join(",", shapeIds));
                 item.SubItems.Add(skill.Int("autoUse") != 0 ? "是" : "否");
                 list.Items.Add(item);
                 shown++;
@@ -209,7 +209,7 @@ public sealed class SkillPanel : UserControl
         if (data == null || list.SelectedItems.Count == 0)
         {
             detailBox.Text = "在左侧选择一个技能查看详情";
-            shapeDisplay.HideShape(string.Empty);
+            shapeViewer.HideShape(string.Empty);
             return;
         }
 
@@ -217,22 +217,24 @@ public sealed class SkillPanel : UserControl
         detailBox.Text = string.Join(Environment.NewLine, MonsterDescriber.DescribeSkill(skill.Int("ID"), data));
         detailBox.SelectionStart = 0;
 
-        int shapeId = ShapeIdOf(skill);
-        if (shapeId == 0)
+        List<int> shapeIds = ShapeIdsOf(skill);
+        List<ShapeViewer.ShapeOption> choices = new List<ShapeViewer.ShapeOption>();
+        for (int i = 0; i < shapeIds.Count; i++)
         {
-            shapeDisplay.HideShape("该技能没有阵型");
+            string label = shapeIds.Count > 1
+                ? $"阵型 {shapeIds[i]}（{i + 1}/{shapeIds.Count}）"
+                : $"阵型 {shapeIds[i]}";
+            choices.Add(new ShapeViewer.ShapeOption(label, shapeIds[i]));
         }
-        else
-        {
-            shapeDisplay.ShowShape(shapeId);
-        }
+
+        shapeViewer.ShowShapes(choices, "该技能没有阵型");
     }
 
-    private static int ShapeIdOf(Dictionary<string, string> skill)
+    private static List<int> ShapeIdsOf(Dictionary<string, string> skill)
     {
         return ConfigRecord.Params(skill.Text("param")).TryGetValue("shape", out string shapeText)
-            ? ConfigRecord.ParseInt(shapeText)
-            : 0;
+            ? ConfigRecord.Ids(shapeText, ',')
+            : new List<int>();
     }
 
     private void SetStatus(string text)

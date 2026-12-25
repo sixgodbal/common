@@ -9,7 +9,7 @@ using ShapeEditor.Services;
 
 namespace ShapeEditor.UI;
 
-/// 只读阵型显示：阵型信息、格子图，以及悬停格子的详情。怪物页签和技能池页签共用。
+/// 只读阵型显示：阵型信息、格子图，以及悬停格子的详情。由 ShapeViewer 在怪物、关卡、蛇身、技能池页签共用。
 public sealed class ShapeDisplay : UserControl
 {
     private readonly Label shapeLabel = new Label { AutoSize = true };

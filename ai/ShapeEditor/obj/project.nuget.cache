@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "kLhcVYpntik=",
+  "dgSpecHash": "+Mdv/dN7JrY=",
   "success": true,
-  "projectFilePath": "D:\\Sixgod\\MyGit\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
+  "projectFilePath": "D:\\ai\\git_tools\\common\\ai\\ShapeEditor\\ShapeEditor.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\bj178\\.nuget\\packages\\system.runtime.serialization.formatters\\9.0.0\\system.runtime.serialization.formatters.9.0.0.nupkg.sha512"
+    "C:\\Users\\elex\\.nuget\\packages\\system.runtime.serialization.formatters\\9.0.0\\system.runtime.serialization.formatters.9.0.0.nupkg.sha512"
   ],
   "logs": []
 }
